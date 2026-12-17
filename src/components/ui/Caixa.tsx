@@ -6,7 +6,7 @@ import { useId } from 'react';
  * Caixa de marcação — as opções de PDF do board (marcas de corte, sangria,
  * ficha no rodapé).
  *
- * O quadrado desenhado é decorativo; quem carrega o estado é um `<input
+ * A chave desenhada é decorativa; quem carrega o estado é um `<input
  * type="checkbox">` de verdade, apenas visualmente escondido. Trocar o input
  * nativo por uma `<div>` com `role` custaria a semântica de formulário, o
  * suporte a teclado e o comportamento de leitor de tela — tudo para desenhar um
@@ -43,12 +43,12 @@ export function Caixa({ rotulo, descricao, marcada, onChange, disabled, classNam
 
       <span
         aria-hidden="true"
-        className={`size-[18px] shrink-0 border peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ultramarine ${
-          marcada
-            ? 'border-ultramarine bg-ultramarine shadow-[inset_0_0_0_3px_var(--color-white)]'
-            : 'border-steel bg-surface-card'
+        className={`flex h-5 w-9 shrink-0 p-[3px] transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ultramarine ${
+          marcada ? 'bg-ultramarine' : 'bg-steel/60'
         }`}
-      />
+      >
+        <span className={`size-3.5 bg-white transition-transform ${marcada ? 'translate-x-4' : ''}`} />
+      </span>
 
       <span className="flex flex-col gap-0.5">
         <span className="type-small text-fg font-semibold">{rotulo}</span>

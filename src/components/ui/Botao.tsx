@@ -8,7 +8,7 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react';
  * elemento focável. Repetir por componente abriria espaço para divergência.
  */
 
-export type TipoBotao = 'primario' | 'secundario' | 'fantasma' | 'destrutivo';
+export type TipoBotao = 'primario' | 'secundario' | 'fantasma' | 'destrutivo' | 'palco' | 'palco-contorno';
 
 const BASE =
   'inline-flex items-center justify-center gap-2 font-ui text-sm font-semibold ' +
@@ -22,8 +22,8 @@ const POR_TIPO: Readonly<Record<TipoBotao, string>> = {
   ].join(' '),
 
   secundario: [
-    'border border-fg text-fg px-5 py-3.5',
-    'hover:not-disabled:bg-fg hover:not-disabled:text-surface-card',
+    'border border-hairline bg-surface-card text-fg px-5 py-3.5',
+    'hover:not-disabled:border-fg',
     'disabled:border-hairline disabled:text-steel',
   ].join(' '),
 
@@ -39,6 +39,19 @@ const POR_TIPO: Readonly<Record<TipoBotao, string>> = {
     'border border-error text-error px-5 py-3.5',
     'hover:not-disabled:bg-error hover:not-disabled:text-white',
     'disabled:border-hairline disabled:text-steel',
+  ].join(' '),
+
+  // As duas do palco: sobre Ultramarine, o primário desapareceria no fundo.
+  palco: [
+    'bg-white text-ultramarine-deep px-5 py-3.5',
+    'hover:not-disabled:bg-carbon hover:not-disabled:text-white',
+    'disabled:opacity-45',
+  ].join(' '),
+
+  'palco-contorno': [
+    'border border-white/50 bg-ultramarine text-white px-4 py-3.5',
+    'hover:not-disabled:border-white hover:not-disabled:bg-ultramarine-deep',
+    'disabled:opacity-45',
   ].join(' '),
 };
 

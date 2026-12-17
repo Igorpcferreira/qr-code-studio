@@ -117,10 +117,10 @@ export function PainelHistorico({ estado, verificado, payload, aoRestaurar }: Pa
   return (
     <section
       aria-labelledby="historico-titulo"
-      className="border-hairline bg-surface-card flex flex-col gap-6 border p-8"
+      className="bg-surface-card flex min-w-0 flex-col gap-6 px-5 py-12 sm:px-8 lg:px-12"
     >
       <div className="flex flex-col gap-2">
-        <h2 id="historico-titulo" className="type-h3">
+        <h2 id="historico-titulo" className="type-h2">
           Histórico
         </h2>
         <p className="type-small text-fg-muted max-w-[70ch]">
@@ -151,7 +151,7 @@ export function PainelHistorico({ estado, verificado, payload, aoRestaurar }: Pa
             </p>
           ) : (
             <>
-              <ul className="border-hairline flex flex-col divide-y divide-[var(--color-rule)] border">
+              <ul className="border-hairline flex flex-col divide-hairline divide-y border">
                 {registros.map((registro) => (
                   <li key={registro.id} className="flex flex-wrap items-center gap-4 p-4">
                     <span className="type-small text-fg min-w-0 flex-1 truncate">{registro.rotulo}</span>

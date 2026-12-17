@@ -69,7 +69,7 @@ export function PainelTamanho({
                 const valor = Number(e.target.value);
                 if (Number.isFinite(valor) && valor > 0) onLado(valor);
               }}
-              className="font-data bg-surface-card text-fg w-28 px-4 py-3.5 text-[15px] tabular-nums outline-none"
+              className="font-data bg-surface-card text-fg w-28 px-4 py-2 text-[15px] tabular-nums outline-none"
             />
             <span className="type-mono text-fg-muted border-hairline flex items-center border-l px-4">
               {unidade}

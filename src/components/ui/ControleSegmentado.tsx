@@ -32,6 +32,8 @@ export interface ControleSegmentadoProps<T extends string> {
    * componente para isso.
    */
   layout?: 'linha' | 'grade';
+  /** Cabeçalho: botões menores e a legenda só para leitor de tela. */
+  compacto?: boolean;
   className?: string;
 }
 
@@ -42,6 +44,7 @@ export function ControleSegmentado<T extends string>({
   onChange,
   apoio,
   layout = 'linha',
+  compacto = false,
   className,
 }: ControleSegmentadoProps<T>) {
   const indiceAtual = opcoes.findIndex((o) => o.valor === valor);
@@ -72,7 +75,7 @@ export function ControleSegmentado<T extends string>({
 
   return (
     <div className={`flex flex-col gap-2.5 ${className ?? ''}`}>
-      <div className="flex items-baseline gap-3">
+      <div className={compacto ? 'sr-only' : 'flex flex-wrap items-baseline gap-x-3'}>
         <span className="type-caption" id={idLegenda}>
           {legenda}
         </span>
@@ -83,9 +86,14 @@ export function ControleSegmentado<T extends string>({
         role="radiogroup"
         aria-labelledby={idLegenda}
         onKeyDown={aoTeclar}
-        className={grade ? 'grid grid-cols-2 gap-2.5 sm:grid-cols-3' : 'flex w-fit border border-fg'}
+        className={
+          // Um fio só entre as células: o fundo da grade é a própria linha.
+          grade
+            ? 'border-hairline bg-hairline grid grid-cols-3 gap-px border'
+            : 'border-hairline bg-hairline flex w-fit gap-px border'
+        }
       >
-        {opcoes.map((opcao, i) => {
+        {opcoes.map((opcao) => {
           const ativo = opcao.valor === valor;
           return (
             <button
@@ -111,23 +119,21 @@ export function ControleSegmentado<T extends string>({
               className={
                 grade
                   ? [
-                      'flex flex-col items-start gap-1 border px-4 py-3 text-left transition-colors',
-                      ativo
-                        ? 'border-ultramarine bg-ultramarine text-white'
-                        : 'border-hairline bg-surface-card text-fg hover:border-fg',
+                      'flex flex-col items-start gap-0.5 px-3.5 py-3 text-left transition-colors sm:px-4',
+                      ativo ? 'bg-ultramarine text-white' : 'bg-surface-card text-fg hover:bg-surface',
                     ].join(' ')
                   : [
-                      'type-mono px-5 py-2.5 transition-colors',
-                      i < opcoes.length - 1 ? 'border-r border-fg' : '',
-                      ativo
-                        ? 'bg-ultramarine font-medium text-white'
-                        : 'bg-surface-card text-fg hover:bg-surface',
+                      'type-small font-medium transition-colors',
+                      compacto ? 'px-2.5 py-1 text-xs' : 'min-w-12 px-4 py-2.5',
+                      ativo ? 'bg-ultramarine text-white' : 'bg-surface-card text-fg hover:bg-surface',
                     ].join(' ')
               }
             >
-              <span className="type-mono">{opcao.rotulo}</span>
+              <span className={grade ? 'type-small font-semibold' : undefined}>{opcao.rotulo}</span>
               {grade && opcao.descricao !== undefined ? (
-                <span className={`type-small ${ativo ? 'text-white/80' : 'text-fg-muted'}`}>
+                <span
+                  className={`text-[13px] leading-[18px] max-sm:sr-only ${ativo ? 'text-white/85' : 'text-fg-muted'}`}
+                >
                   {opcao.descricao}
                 </span>
               ) : null}

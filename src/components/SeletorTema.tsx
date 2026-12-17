@@ -30,6 +30,7 @@ export function SeletorTema({ className }: { className?: string }) {
   return (
     <ControleSegmentado
       legenda="Tema"
+      compacto
       opcoes={OPCOES}
       valor={tema}
       onChange={definirTema}

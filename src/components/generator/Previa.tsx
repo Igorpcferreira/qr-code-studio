@@ -25,9 +25,10 @@ export function Previa({ cena, descricao }: PreviaProps) {
   const svg = useMemo(() => renderizarSvg(cena), [cena]);
 
   return (
-    <div className="bg-surface flex justify-center p-7">
+    <div className="flex justify-center">
+      {/* Papel branco sobre o palco: a zona de silêncio do código nunca encosta no azul. */}
       <div
-        className="border-hairline bg-white p-7"
+        className="bg-white p-6 sm:p-7"
         // O brief exige que o alternativo descreva o conteúdo codificado.
         role="img"
         aria-label={`QR Code que codifica: ${descricao}`}

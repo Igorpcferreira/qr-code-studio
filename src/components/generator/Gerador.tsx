@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import type { IdMoldura } from '@/core/frames/tipos';
 import type { ErrorCorrection } from '@/core/qr/types';
@@ -22,11 +23,12 @@ import { PainelConteudo } from './PainelConteudo';
 import { PainelCor } from './PainelCor';
 import { PainelForma } from './PainelForma';
 import { PainelHistorico } from './PainelHistorico';
-import { PainelExportacao } from './PainelExportacao';
+import { AcoesExportacao, PainelOpcoesPdf, useOpcoesPdf } from './PainelExportacao';
 import { PainelLogo } from './PainelLogo';
 import { PainelLote } from './PainelLote';
 import { PainelMoldura } from './PainelMoldura';
 import { PainelTamanho } from './PainelTamanho';
+import { Palco, PalcoVazio } from './Palco';
 import { Previa } from './Previa';
 import { RelatorioVerificacao } from './RelatorioVerificacao';
 
@@ -36,12 +38,30 @@ const NIVEIS = NIVEIS_CORRECAO.map((n) => ({
   descricao: `Correção ${n}, recupera ${Math.round(RECUPERACAO_POR_NIVEL[n] * 100)}%`,
 }));
 
-export function Gerador() {
+/** Um grupo de ajustes, separado do anterior por um fio na largura da coluna. */
+function Grupo({ titulo, children }: { titulo: string; children: ReactNode }) {
+  return (
+    <section className="border-hairline flex flex-col gap-7 border-t pt-9">
+      <h2 className="type-h2">{titulo}</h2>
+      {children}
+    </section>
+  );
+}
+
+const COLUNA = 'mx-auto flex w-full max-w-[860px] flex-col px-5 sm:px-8 lg:col-start-1 lg:px-12';
+
+export interface GeradorProps {
+  /** Título e subtítulo da rota, desenhados no topo da coluna de controles. */
+  abertura: ReactNode;
+}
+
+export function Gerador({ abertura }: GeradorProps) {
   const [estado, despachar] = useReducer(reducer, ESTADO_INICIAL);
 
   const [veredicto, setVeredicto] = useState<Veredicto | null>(null);
   const [margens, setMargens] = useState<readonly MargemDano[] | null>(null);
   const [verificando, setVerificando] = useState(false);
+  const pdf = useOpcoesPdf();
 
   const derivado = useMemo(() => derivar(estado), [estado]);
 
@@ -132,9 +152,10 @@ export function Gerador() {
 
   return (
     <>
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        {/* ---------- Coluna de configuração ---------- */}
-        <div className="flex flex-col gap-8">
+      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(400px,44%)] lg:grid-rows-[auto_1fr]">
+        <div className={`${COLUNA} gap-10 pt-10 pb-10 lg:pt-14`}>
+          {abertura}
+
           <PainelConteudo
             tipo={estado.tipoConteudo}
             formularios={estado.formularios}
@@ -153,82 +174,16 @@ export function Gerador() {
                 : ` Cabe no nível ${erro.sugestao}.`}
             </Aviso>
           ) : null}
-
-          <ControleSegmentado
-            legenda="Correção de erro"
-            opcoes={NIVEIS}
-            valor={estado.nivel}
-            onChange={(v) => despachar({ tipo: 'nivel', valor: v as ErrorCorrection })}
-            apoio={
-              <span className="type-small text-fg-muted">
-                mais correção, mais módulos e mais tolerância a dano
-              </span>
-            }
-          />
-
-          <PainelTamanho
-            lado={estado.lado}
-            unidade={estado.unidade}
-            dpi={estado.dpi}
-            impressao={derivado.impressao}
-            ladoMm={derivado.ladoMm}
-            onLado={(valor) => despachar({ tipo: 'lado', valor })}
-            onUnidade={(valor) => despachar({ tipo: 'unidade', valor })}
-            onDpi={(valor) => despachar({ tipo: 'dpi', valor })}
-          />
-
-          <PainelForma forma={estado.forma} onForma={(valor) => despachar({ tipo: 'forma', valor })} />
-
-          <PainelCor
-            corEscura={estado.corEscura}
-            corClara={estado.corClara}
-            corOlhos={estado.corOlhos}
-            contraste={derivado.contraste}
-            contrasteOlhos={derivado.contrasteOlhos}
-            onCorEscura={(valor) => despachar({ tipo: 'cor-escura', valor })}
-            onCorClara={(valor) => despachar({ tipo: 'cor-clara', valor })}
-            onCorOlhos={(valor) => despachar({ tipo: 'cor-olhos', valor })}
-            onPaleta={(escura, clara) => despachar({ tipo: 'paleta', escura, clara })}
-            onInverter={() => despachar({ tipo: 'inverter-cores' })}
-          />
-
-          <PainelLogo
-            logo={estado.logo}
-            nivel={estado.nivel}
-            veredicto={derivado.logo}
-            onLogo={(valor) => despachar({ tipo: 'logo', valor })}
-            onTamanho={(valor) => despachar({ tipo: 'logo-tamanho', valor })}
-          />
-
-          <PainelMoldura
-            moldura={estado.moldura}
-            chamada={estado.chamada}
-            corMoldura={estado.corMoldura}
-            incluirFicha={estado.incluirFicha}
-            gradeColunas={estado.gradeColunas}
-            gradeLinhas={estado.gradeLinhas}
-            onMoldura={(valor: IdMoldura) => despachar({ tipo: 'moldura', valor })}
-            onChamada={(valor) => despachar({ tipo: 'chamada', valor })}
-            onCorMoldura={(valor) => despachar({ tipo: 'cor-moldura', valor })}
-            onIncluirFicha={(valor) => despachar({ tipo: 'incluir-ficha', valor })}
-            onGrade={(colunas, linhas) => despachar({ tipo: 'grade', colunas, linhas })}
-          />
-
-          <Botao tipo="destrutivo" className="w-fit" onClick={() => despachar({ tipo: 'limpar' })}>
-            Limpar conteúdo
-          </Botao>
         </div>
 
-        {/* ---------- Coluna do artefato ---------- */}
-        <div className="flex flex-col gap-6">
+        {/*
+         * O palco vem logo depois do conteúdo também no documento. No celular isso
+         * põe o código à vista assim que alguém digita; antes ele só aparecia
+         * depois de todos os ajustes. No computador ele fica fixo ao lado.
+         */}
+        <Palco>
           {cena === null || artefato === null ? (
-            <div className="border-hairline bg-surface-card flex min-h-[360px] flex-col items-center justify-center gap-3 border p-10 text-center">
-              <p className="type-h3">Nenhum código ainda</p>
-              <p className="type-small text-fg-muted max-w-[320px]">
-                Digite um endereço ou um texto ao lado. O código aparece aqui e é gerado inteiramente no seu
-                navegador.
-              </p>
-            </div>
+            <PalcoVazio />
           ) : (
             <>
               <Previa cena={cena} descricao={artefato.payload} />
@@ -238,16 +193,97 @@ export function Gerador() {
                 verificando={verificando}
                 brCode={derivado.brCode}
               />
-              <FichaTecnica artefato={artefato} margens={margens} />
-              <PainelExportacao
+              <AcoesExportacao
                 cena={cena}
                 ladoPx={converter(estado.lado, estado.unidade, 'px', estado.dpi)}
                 modulosComQuietZone={artefato.sizeComQuietZone}
                 payload={artefato.payload}
                 veredicto={veredicto}
+                opcoes={pdf.opcoes}
               />
             </>
           )}
+        </Palco>
+
+        <div className={`${COLUNA} gap-10 pt-10 pb-16 lg:pt-0`}>
+          <Grupo titulo="Tolerância e tamanho">
+            <ControleSegmentado
+              legenda="Correção de erro"
+              opcoes={NIVEIS}
+              valor={estado.nivel}
+              onChange={(v) => despachar({ tipo: 'nivel', valor: v as ErrorCorrection })}
+              apoio={
+                <span className="type-small text-fg-muted">
+                  mais correção, mais módulos e mais tolerância a dano
+                </span>
+              }
+            />
+
+            <PainelTamanho
+              lado={estado.lado}
+              unidade={estado.unidade}
+              dpi={estado.dpi}
+              impressao={derivado.impressao}
+              ladoMm={derivado.ladoMm}
+              onLado={(valor) => despachar({ tipo: 'lado', valor })}
+              onUnidade={(valor) => despachar({ tipo: 'unidade', valor })}
+              onDpi={(valor) => despachar({ tipo: 'dpi', valor })}
+            />
+          </Grupo>
+
+          <Grupo titulo="Forma e cor">
+            <PainelForma forma={estado.forma} onForma={(valor) => despachar({ tipo: 'forma', valor })} />
+
+            <PainelCor
+              corEscura={estado.corEscura}
+              corClara={estado.corClara}
+              corOlhos={estado.corOlhos}
+              contraste={derivado.contraste}
+              contrasteOlhos={derivado.contrasteOlhos}
+              onCorEscura={(valor) => despachar({ tipo: 'cor-escura', valor })}
+              onCorClara={(valor) => despachar({ tipo: 'cor-clara', valor })}
+              onCorOlhos={(valor) => despachar({ tipo: 'cor-olhos', valor })}
+              onPaleta={(escura, clara) => despachar({ tipo: 'paleta', escura, clara })}
+              onInverter={() => despachar({ tipo: 'inverter-cores' })}
+            />
+          </Grupo>
+
+          <Grupo titulo="Logo">
+            <PainelLogo
+              logo={estado.logo}
+              nivel={estado.nivel}
+              veredicto={derivado.logo}
+              onLogo={(valor) => despachar({ tipo: 'logo', valor })}
+              onTamanho={(valor) => despachar({ tipo: 'logo-tamanho', valor })}
+            />
+          </Grupo>
+
+          <Grupo titulo="Moldura e chamada">
+            <PainelMoldura
+              moldura={estado.moldura}
+              chamada={estado.chamada}
+              corMoldura={estado.corMoldura}
+              incluirFicha={estado.incluirFicha}
+              gradeColunas={estado.gradeColunas}
+              gradeLinhas={estado.gradeLinhas}
+              onMoldura={(valor: IdMoldura) => despachar({ tipo: 'moldura', valor })}
+              onChamada={(valor) => despachar({ tipo: 'chamada', valor })}
+              onCorMoldura={(valor) => despachar({ tipo: 'cor-moldura', valor })}
+              onIncluirFicha={(valor) => despachar({ tipo: 'incluir-ficha', valor })}
+              onGrade={(colunas, linhas) => despachar({ tipo: 'grade', colunas, linhas })}
+            />
+          </Grupo>
+
+          {artefato === null ? null : (
+            <Grupo titulo="Folha e especificação">
+              <PainelOpcoesPdf opcoes={pdf.opcoes} onMudar={pdf.mudar} />
+              <FichaTecnica artefato={artefato} margens={margens} />
+            </Grupo>
+          )}
+
+          <Botao tipo="destrutivo" className="w-fit" onClick={() => despachar({ tipo: 'limpar' })}>
+            Limpar conteúdo
+          </Botao>
         </div>
       </div>
 
@@ -256,7 +292,7 @@ export function Gerador() {
        * aplicada a muitas linhas aqui. Um segundo formulário de configuração
        * seria a mesma interface duas vezes, com a chance de divergirem.
        */}
-      <div className="mt-14 flex flex-col gap-10">
+      <div className="border-hairline bg-hairline grid gap-px border-t lg:grid-cols-2">
         <PainelLote base={estado} />
         <PainelHistorico
           estado={estado}

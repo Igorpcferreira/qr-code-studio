@@ -31,8 +31,8 @@ export function RelatorioVerificacao({
 }: RelatorioVerificacaoProps) {
   if (verificando) {
     return (
-      <p className="type-small text-fg-muted flex items-center gap-2" aria-live="polite">
-        <span className="bg-steel size-2 animate-pulse" aria-hidden="true" />
+      <p className="type-small flex items-center gap-2 text-white" aria-live="polite">
+        <span className="size-2 animate-pulse bg-white" aria-hidden="true" />
         Verificando a leitura…
       </p>
     );

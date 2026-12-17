@@ -94,7 +94,9 @@
    * limiar e outro.
    */
   --fg-muted: light-dark(#696d7a, #888c99);
-  --hairline: light-dark(#e1e3e9, #1c1e26);
+  /* No board o fio escuro e o proprio Graphite, igual ao card: dentro de um card
+     todo controle perdia o contorno. Um degrau acima resolve (ARQUITETURA.md). */
+  --hairline: light-dark(#dcdee6, #30333f);
 
   /* Texto sobre fundo claro quando o acento e o assunto (selo de permanencia):
      Ultramarine Deep no claro, branco no escuro — como o board desenha. */
@@ -135,11 +137,11 @@
 @utility type-display {
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: 3.75rem; /* 60 */
-  line-height: 3.875rem; /* 62 */
-  letter-spacing: -0.03em;
+  font-size: clamp(2.125rem, 3.75vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
   font-stretch: 125%; /* eixo wdth do Archivo variavel */
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 @utility type-h1 {
@@ -153,10 +155,11 @@
 
 @utility type-h2 {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.75rem; /* 28 */
-  line-height: 2.125rem; /* 34 */
-  letter-spacing: -0.01em;
+  font-weight: 800;
+  font-size: 1.5rem; /* 24 */
+  line-height: 1.75rem; /* 28 */
+  letter-spacing: -0.02em;
+  font-stretch: 115%;
 }
 
 @utility type-h3 {
@@ -182,11 +185,11 @@
 
 @utility type-caption {
   font-family: var(--font-ui);
-  font-weight: 500;
-  font-size: 0.75rem; /* 12 */
-  line-height: 1.125rem; /* 18 */
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  /* Era caixa alta com entreletra larga. Com uma duzia de rotulos por tela, caixa
+     alta em todos deixava a pagina inteira no mesmo tom de voz. */
+  font-weight: 600;
+  font-size: 0.875rem; /* 14 */
+  line-height: 1.25rem; /* 20 */
 }
 
 /* Obrigatorio em URL, versao, contagem de modulos, dimensoes, capacidade e
@@ -240,6 +243,11 @@
   :focus-visible {
     outline: 2px solid var(--color-ultramarine);
     outline-offset: 2px;
+  }
+
+  /* No palco o contorno em Ultramarine sumiria sobre o proprio Ultramarine. */
+  .palco :focus-visible {
+    outline-color: var(--color-white);
   }
 
   ::selection {

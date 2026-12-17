@@ -344,6 +344,26 @@ Latin-1 e Latin Extended-A (`scripts/subset-fontes.py`).
 
 ---
 
+## Onde a tela se afasta do board
+
+Renovação visual de dezembro de 2026. A marca é a mesma (Ultramarine, Archivo expandida, canto vivo
+em tudo, um acento só) e nenhuma funcionalidade mudou. O que o código faz diferente do board:
+
+| Ponto                   | Board                        | Código                                | Por quê                                                                                   |
+| ----------------------- | ---------------------------- | ------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Fio no escuro           | `#1c1e26`, igual ao card     | `#30333f`                             | com os dois iguais, todo controle perdia o contorno dentro de um card                     |
+| Fio no claro            | `#e1e3e9`                    | `#dcdee6`                             | acompanha o ajuste do escuro                                                              |
+| Rótulo (`type-caption`) | 12px, caixa alta, espaçado   | 14px, caixa normal                    | com uma dúzia de rótulos por tela, caixa alta em todos deixava tudo no mesmo tom de voz   |
+| Manchete                | 60px fixos                   | de 34px a 64px, conforme a largura    | a coluna do formulário divide a tela com o palco                                          |
+| Título de seção         | 28px                         | 24px, expandido                       | idem                                                                                      |
+| Prévia do código        | card ao lado do formulário   | palco em Ultramarine, preso à rolagem | o código fica à vista enquanto se mexe em qualquer opção, com os botões de baixar ao lado |
+| Amostra de forma        | braços em volta de um centro | matriz assimétrica                    | em tamanho de ícone, a anterior lia como um símbolo indesejado                            |
+
+No palco o contorno de foco é branco: em Ultramarine ele sumiria sobre o próprio fundo. O código
+em si continua sem inverter com o tema.
+
+---
+
 ## O que é garantido por construção
 
 Regras que não dependem de disciplina humana:

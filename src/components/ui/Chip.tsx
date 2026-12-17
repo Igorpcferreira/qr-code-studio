@@ -21,7 +21,7 @@ export function Chip({ ativo = false, selo, children, className, ...resto }: Chi
       type="button"
       aria-pressed={ativo}
       className={[
-        'type-mono inline-flex items-center gap-3 border px-4 py-3 transition-colors',
+        'type-small inline-flex items-center gap-3 border px-3.5 py-2 font-medium transition-colors',
         ativo
           ? 'border-ultramarine bg-ultramarine text-white'
           : 'border-hairline bg-surface-card text-fg hover:border-fg',

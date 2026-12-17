@@ -20,12 +20,15 @@ import { Chip } from '@/components/ui/Chip';
  * Desenhada para exercitar o que distingue as formas: corrida horizontal,
  * corrida vertical, cotovelo, cruzamento e módulo isolado. Numa amostra de
  * blocos soltos, `Circuito` e `Pontos` sairiam quase iguais.
+ *
+ * Assimétrica de propósito: a versão anterior tinha braços girando em volta do
+ * centro, e em tamanho de ícone lia como um símbolo que ninguém quer na tela.
  */
 const AMOSTRA: readonly (readonly number[])[] = [
   [1, 1, 1, 0, 1],
+  [1, 0, 0, 0, 0],
+  [1, 1, 1, 1, 0],
   [0, 0, 1, 0, 0],
-  [1, 1, 1, 1, 1],
-  [1, 0, 1, 0, 0],
   [1, 0, 1, 1, 1],
 ];
 

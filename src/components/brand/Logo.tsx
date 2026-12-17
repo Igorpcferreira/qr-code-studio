@@ -36,7 +36,8 @@ interface Paleta {
 }
 
 const PALETAS: Readonly<Record<VarianteLogo, Paleta>> = {
-  padrao: { a: '#0E0F14', b: '#FFFFFF', fundo: null },
+  // Segue o tema: com valores fixos, no escuro o simbolo virava um recorte preto no cabecalho.
+  padrao: { a: 'var(--fg)', b: 'var(--surface-card)', fundo: null },
   'mono-preto': { a: '#0E0F14', b: '#FFFFFF', fundo: null },
   'mono-branco': { a: '#FFFFFF', b: '#0E0F14', fundo: null },
   app: { a: '#FFFFFF', b: '#2C36F0', fundo: '#2C36F0' },

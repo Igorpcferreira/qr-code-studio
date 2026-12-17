@@ -125,10 +125,10 @@ export function PainelLote({ base }: PainelLoteProps) {
   return (
     <section
       aria-labelledby="lote-titulo"
-      className="border-hairline bg-surface-card flex flex-col gap-6 border p-8"
+      className="bg-surface-card flex min-w-0 flex-col gap-6 px-5 py-12 sm:px-8 lg:px-12"
     >
       <div className="flex flex-col gap-2">
-        <h2 id="lote-titulo" className="type-h3">
+        <h2 id="lote-titulo" className="type-h2">
           Gerar em lote
         </h2>
         <p className="type-small text-fg-muted max-w-[70ch]">
