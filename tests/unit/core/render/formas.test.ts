@@ -27,7 +27,7 @@ import { verificarLeitura } from '@/core/verify/verify';
  * Trocar a forma do modulo e a unica funcionalidade deste produto que pode
  * quebrar a leitura em silencio: o arquivo continua bonito, o contraste
  * continua alto, e o celular do cliente simplesmente nao le. Por isso aqui nao
- * se testa aparencia — testa-se que o centro de cada modulo mantem a cor certa
+ * se testa aparencia: testa-se que o centro de cada modulo mantem a cor certa
  * e que o codigo volta a ser decodificado em todas as formas.
  */
 
@@ -74,7 +74,7 @@ describe('primitivas', () => {
    * nem vazar para a celula vizinha.
    *
    * A checagem nao e no centro exato, e sim numa vizinhanca de 0,15 modulo ao
-   * redor dele. Centro exato passaria com folga zero — e folga zero e o que
+   * redor dele. Centro exato passaria com folga zero, e folga zero e o que
    * quebra quando o pixel amostrado cai meio pixel fora, que e o caso normal
    * em qualquer escala que nao seja multipla inteira do modulo.
    */
@@ -144,7 +144,7 @@ describe('primitivas', () => {
   /**
    * Ordem de pintura, nao ordem de cor: o vazado claro do marcador vem depois
    * do anel cheio. Agrupar por tinta devolveria o anel por cima e os tres
-   * marcadores sairiam solidos — codigo nenhum seria localizado.
+   * marcadores sairiam solidos: codigo nenhum seria localizado.
    */
   it('as camadas preservam a ordem de pintura do marcador', () => {
     const camadas = camadasDasPrimitivas(primitivasDoCodigo(artefato(URL_EXEMPLO), 'circuito'));
@@ -233,7 +233,7 @@ describe('leitura de volta', () => {
 describe('renderizadores concordam', () => {
   /**
    * SVG e rasterizador sao duas implementacoes independentes da mesma lista de
-   * primitivas — um emite caminho, o outro testa ponto a ponto. Se divergirem,
+   * primitivas: um emite caminho, o outro testa ponto a ponto. Se divergirem,
    * o usuario baixa um arquivo diferente do que foi verificado.
    */
   it.each(IDS)('forma %s: o rasterizador pinta o centro dos modulos como o SVG descreve', (forma) => {

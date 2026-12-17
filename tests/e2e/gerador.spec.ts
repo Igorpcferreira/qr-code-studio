@@ -28,7 +28,7 @@ test.describe('gerador', () => {
 
   /**
    * O teste mais importante desta suíte: prova que o Web Worker sobe no export
-   * estático e que o circuito de verificação fecha no navegador de verdade —
+   * estático e que o circuito de verificação fecha no navegador de verdade:
    * não só no Node dos testes unitários.
    */
   test('a verificação de leitura roda no navegador e confirma o código', async ({ page }) => {

@@ -2,7 +2,7 @@
  * Somas de verificação de formato de arquivo.
  *
  * Ficam aqui, e não dentro do ZIP ou do PNG, porque os dois formatos usam
- * exatamente o mesmo CRC-32 — e a alternativa seria uma cópia em cada um, com
+ * exatamente o mesmo CRC-32, e a alternativa seria uma cópia em cada um, com
  * o risco clássico de as duas divergirem numa correção futura.
  */
 

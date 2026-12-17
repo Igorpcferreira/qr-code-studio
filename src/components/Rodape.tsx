@@ -4,9 +4,9 @@ import Link from 'next/link';
  * Rodapé compartilhado por todas as rotas.
  *
  * Existe como componente, e não copiado em cada página, por dois motivos que se
- * somam: as landings vivem de busca orgânica e precisam de caminho interno —
- * sem esta navegação cada rota seria uma ilha, alcançável só por quem já sabia
- * que ela existe — e a página-tese ficou sem rodapé nenhum justamente por ter
+ * somam: as landings vivem de busca orgânica e precisam de caminho interno
+ * (sem esta navegação cada rota seria uma ilha, alcançável só por quem já sabia
+ * que ela existe) e a página-tese ficou sem rodapé nenhum justamente por ter
  * layout próprio. Um teste E2E percorre as sete rotas cobrando a autoria.
  */
 

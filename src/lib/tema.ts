@@ -2,7 +2,7 @@
  * Tema da interface.
  *
  * O CSS já resolvia claro e escuro por `light-dark()`, e o seletor manual só
- * precisa trocar o `color-scheme` — é o que `[data-theme]` faz em
+ * precisa trocar o `color-scheme`: é o que `[data-theme]` faz em
  * `app/globals.css`. Faltava quem trocasse: sem este módulo, o site seguia a
  * preferência do sistema operacional e quem quisesse o contrário não tinha
  * como pedir.
@@ -75,6 +75,6 @@ export function assinarTema(aoMudar: () => void): () => void {
  * técnico o flash é mais grosseiro do que em qualquer outro lugar.
  *
  * Escrito como string minificada à mão porque é a única forma de garantir que o
- * conteúdo do `<script>` seja exatamente isto — sem transpilação no meio.
+ * conteúdo do `<script>` seja exatamente isto: sem transpilação no meio.
  */
 export const SCRIPT_TEMA = `try{var t=localStorage.getItem('${CHAVE_TEMA}');if(t==='claro')document.documentElement.dataset.theme='light';else if(t==='escuro')document.documentElement.dataset.theme='dark'}catch(e){}`;

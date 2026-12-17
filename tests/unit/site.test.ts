@@ -9,7 +9,7 @@ describe('constantes do site', () => {
 
   /**
    * O brand board, secao 09: "Nunca reescrever o texto."
-   * Este teste existe para que qualquer alteracao no selo seja deliberada —
+   * Este teste existe para que qualquer alteracao no selo seja deliberada:
    * ele aparece na interface, no rodape do PDF e em material impresso, e as
    * tres ocorrencias precisam sair desta mesma constante.
    */

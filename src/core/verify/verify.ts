@@ -16,7 +16,7 @@ import { PX_POR_MODULO_VERIFICACAO, decodificadorJsQr, escalaParaVerificacao } f
  * provavel" por heuristica, quando a leitura falha rodamos **experimentos
  * controlados**: remove o logo e tenta de novo; devolve as cores ao padrao e
  * tenta de novo; aumenta a escala e tenta de novo. O primeiro que fizer o
- * codigo voltar a ler nao e um palpite — e a causa, isolada por eliminacao.
+ * codigo voltar a ler nao e um palpite, e a causa, isolada por eliminacao.
  * Cada tentativa custa poucos milissegundos.
  */
 
@@ -56,8 +56,8 @@ function codigoDaCena(cena: Scene): QrNode | null {
  * dele transladado junto.
  *
  * É o que um scanner de fato enxerga quando apontado para o código, e resolve
- * um problema concreto: molduras que repetem o código — a grade recortável e o
- * display de mesa — apresentam vários conjuntos de padrões de localização na
+ * um problema concreto: molduras que repetem o código, a grade recortável e o
+ * display de mesa, apresentam vários conjuntos de padrões de localização na
  * mesma imagem, e o decodificador não sabe qual seguir. Verificar a peça
  * inteira reprovaria molduras perfeitamente legíveis.
  *
@@ -66,7 +66,7 @@ function codigoDaCena(cena: Scene): QrNode | null {
  * junto e continua sendo avaliado aqui.
  */
 /**
- * Recorta a cena para a regiao de um codigo — o que um scanner de fato enxerga.
+ * Recorta a cena para a regiao de um codigo: o que um scanner de fato enxerga.
  *
  * Exportado porque a medicao de dano precisa do mesmo recorte. Sem ele, a
  * margem de dano de uma peca com moldura seria medida sobre a peca inteira: o
@@ -106,7 +106,7 @@ function semLogo(cena: Scene): Scene {
  *
  * E o experimento que isola a forma: se o mesmo conteudo, no mesmo tamanho e
  * com as mesmas cores, volta a ler com modulo quadrado, entao quem derrubou a
- * leitura foi a estilizacao — e nao ha o que discutir sobre isso.
+ * leitura foi a estilizacao, e nao ha o que discutir sobre isso.
  */
 function comFormaPadrao(cena: Scene): Scene {
   return {
@@ -165,7 +165,7 @@ export function verificarLeitura(cenaCompleta: Scene, opcoes: OpcoesVerificacao 
         tipo: 'desconhecida',
         confirmada: true,
         mensagem: 'O código foi lido, mas devolveu conteúdo diferente do que você digitou.',
-        sugestao: 'Gere o código novamente. Se persistir, é um defeito — por favor relate.',
+        sugestao: 'Gere o código novamente. Se persistir, é um defeito: por favor relate.',
       },
     };
   }
@@ -233,7 +233,7 @@ function diagnosticar(
       mensagem:
         'Com módulos quadrados o código lê; com a forma escolhida, não. A estilização comeu tinta demais.',
       sugestao:
-        'Volte a forma para Clássico, ou aumente o lado do código — as formas soltas precisam de mais milímetros por módulo.',
+        'Volte a forma para Clássico, ou aumente o lado do código: as formas soltas precisam de mais milímetros por módulo.',
     };
   }
 

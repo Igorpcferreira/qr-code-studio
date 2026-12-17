@@ -7,7 +7,7 @@ import './globals.css';
 
 /**
  * As tres familias sao baixadas e auto-hospedadas em tempo de build pelo
- * next/font. Em runtime nao existe requisicao a fonts.gstatic.com — o que
+ * next/font. Em runtime nao existe requisicao a fonts.gstatic.com: o que
  * sustenta a promessa de que nada sai do navegador.
  *
  * O board pede "largura expandida quando disponivel". A familia `Archivo
@@ -39,8 +39,8 @@ const plexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} — QR Code estático, vetorial, de graça`,
-    template: `%s — ${SITE_NAME}`,
+    default: `${SITE_NAME}: QR Code estático, vetorial, de graça`,
+    template: `%s · ${SITE_NAME}`,
   },
   description:
     'Gere QR Codes estáticos em SVG, PNG e PDF vetorial. O endereço fica codificado dentro do próprio desenho: não expira, não depende deste site e nada sai do seu navegador.',
@@ -68,7 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
      * abaixo: ele grava `data-theme` no `<html>` antes da hidratação, e o
      * servidor não tem como saber a preferência que está no navegador de quem
      * pede a página. O atributo divergir é o comportamento correto, não um
-     * defeito — sem ele a página piscaria no tema errado.
+     * defeito: sem ele a página piscaria no tema errado.
      *
      * A supressão vale para os atributos deste elemento e nada mais: não desce
      * um nível sequer da árvore, então nenhuma divergência real dentro da
@@ -83,7 +83,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/*
          * Aplica o tema escolhido antes da primeira pintura. Precisa ser
          * síncrono e inline: ler a preferência depois da hidratação faria a
-         * página piscar no tema errado. Não faz requisição — a promessa de que
+         * página piscar no tema errado. Não faz requisição: a promessa de que
          * nada sai do navegador continua de pé, e o E2E de rede zero cobre.
          */}
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} />

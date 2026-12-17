@@ -40,7 +40,7 @@ function celulasDoCaminho(d: string): Set<string> {
   return celulas;
 }
 
-/** As celulas escuras, com a quiet zone somada — a referencia ingenua. */
+/** As celulas escuras, com a quiet zone somada: a referencia ingenua. */
 function celulasEscuras(a: QrArtifact): Set<string> {
   const celulas = new Set<string>();
   for (let y = 0; y < a.size; y++) {

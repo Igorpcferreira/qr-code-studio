@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
 
   /**
    * Export estatico puro: nenhuma rota de API, nenhum compute em runtime.
-   * E a consequencia arquitetural da tese do produto — se nao ha servidor,
+   * E a consequencia arquitetural da tese do produto: se nao ha servidor,
    * nao ha o que desligar quando a assinatura acabar.
    */
   output: 'export',
@@ -20,7 +20,7 @@ const nextConfig: NextConfig = {
 
   reactStrictMode: true,
 
-  /** Sem otimizacao de imagem em runtime — ela exigiria servidor. */
+  /** Sem otimizacao de imagem em runtime: ela exigiria servidor. */
   images: { unoptimized: true },
 
   /**

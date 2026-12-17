@@ -14,7 +14,7 @@ import type { EntradaZip } from './zip';
  *
  * A tese arquitetural do projeto cobra a fatura aqui: como a composição é
  * função pura, gerar mil peças é um laço. Este arquivo não tem uma linha de
- * regra de moldura, cor ou tamanho — ele reaproveita `derivar`, a mesma cadeia
+ * regra de moldura, cor ou tamanho: ele reaproveita `derivar`, a mesma cadeia
  * que alimenta a prévia.
  *
  * Reaproveitar `derivar` é o ponto, não um atalho: é o que garante que a peça
@@ -38,7 +38,7 @@ export interface OpcoesLote {
    * Decodificar cada peça de volta antes de empacotar.
    *
    * Custa alguns milissegundos por linha e é o que impede um ZIP com mil
-   * arquivos dos quais três não leem — que é justamente o defeito que ninguém
+   * arquivos dos quais três não leem, que é justamente o defeito que ninguém
    * descobre antes da impressão.
    */
   readonly verificar: boolean;
@@ -50,7 +50,7 @@ export interface ItemLote {
   /** Célula da planilha, sem tratamento. */
   readonly conteudo: string;
   /**
-   * O que foi de fato codificado — pode diferir da célula, porque o esquema
+   * O que foi de fato codificado: pode diferir da célula, porque o esquema
    * `https://` é completado aqui como é na interface. O relatório mostra os
    * dois para que a diferença não passe despercebida.
    */
@@ -84,7 +84,7 @@ function nomeDoArquivo(linha: LinhaLote, payload: string, extensao: string): str
 /**
  * Estado do modelo com o conteúdo de uma linha no lugar.
  *
- * O lote atende URL e texto — os dois tipos cujo conteúdo é um valor único.
+ * O lote atende URL e texto: os dois tipos cujo conteúdo é um valor único.
  * Um CSV que preenchesse os doze campos de um vCard ou os seis de um Pix seria
  * um mapeador de esquema, que é outro produto; aqui a coluna é o payload.
  */

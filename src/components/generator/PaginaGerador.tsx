@@ -5,8 +5,8 @@ import { Gerador } from './Gerador';
 /**
  * Casca compartilhada pela home e pelas landings por tipo de conteúdo.
  *
- * As landings existem por busca orgânica — quem procura "gerador de qr code de
- * url" precisa cair numa página que fala disso — mas todas entregam o mesmo
+ * As landings existem por busca orgânica, quem procura "gerador de qr code de
+ * url" precisa cair numa página que fala disso, mas todas entregam o mesmo
  * gerador. Duplicar a interface por rota só criaria versões que divergem.
  */
 

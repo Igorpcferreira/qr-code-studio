@@ -13,7 +13,7 @@ import { CHAMADAS_SUGERIDAS, CORES_MOLDURA } from '@/state/reducer';
  *
  * A regra do board que este painel materializa: **a chamada é impressa, não
  * codificada**. Ela entra no arquivo como texto vetorial e jamais no payload do
- * QR — o campo abaixo não altera o que o código carrega, e o rodapé diz isso.
+ * QR: o campo abaixo não altera o que o código carrega, e o rodapé diz isso.
  */
 
 export interface PainelMolduraProps {
@@ -79,7 +79,7 @@ export function PainelMoldura(props: PainelMolduraProps) {
 
           <p className="type-small text-fg-muted">
             {props.chamada.length}/{MAX_CHAMADA} caracteres, sempre em caixa alta.{' '}
-            <strong className="text-fg font-semibold">A chamada é impressa, não codificada</strong> — ela não
+            <strong className="text-fg font-semibold">A chamada é impressa, não codificada</strong>: ela não
             entra no conteúdo do QR.
           </p>
         </div>

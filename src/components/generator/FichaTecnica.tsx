@@ -3,13 +3,13 @@ import type { MargemDano } from '@/core/verify/damage';
 import * as fmt from '@/lib/format';
 
 /**
- * Ficha técnica — o componente-assinatura.
+ * Ficha técnica: o componente-assinatura.
  *
  * Entrega a especificação do artefato, não a promessa de um serviço. É a prova
  * visual de que o usuário recebe algo que possui.
  *
  * O desenho é do board, linha por linha. **Os números não são**: o board exibe
- * "CAPACIDADE 1.782 / 2.303 bytes" para v6 nível H, o que é impossível — o teto
+ * "CAPACIDADE 1.782 / 2.303 bytes" para v6 nível H, o que é impossível: o teto
  * do formato em H é 1.273 bytes e em v6/H são 58. Aqui tudo é calculado a
  * partir da tabela ISO/IEC 18004. Numa ferramenta cuja tese é honestidade
  * técnica, herdar um número impossível seria autodestrutivo.

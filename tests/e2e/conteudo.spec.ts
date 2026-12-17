@@ -17,7 +17,7 @@ function previa(pagina: Page) {
 
 /**
  * Escopado ao seletor de tipo. Sem isso, "Pix" também casa com o rótulo
- * acessível do seletor de unidade ("px, Pixels") — os dois são `radio`.
+ * acessível do seletor de unidade ("px, Pixels"): os dois são `radio`.
  */
 function escolherTipo(pagina: Page, nome: string) {
   return pagina

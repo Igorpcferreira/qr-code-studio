@@ -5,7 +5,7 @@
  * exportar imagens de um editor: assim os ícones não podem divergir do símbolo
  * usado na interface.
  *
- * O PNG sai pelo `pngjs`, que já vem como dependência do `qrcode` — não vale
+ * O PNG sai pelo `pngjs`, que já vem como dependência do `qrcode`: não vale
  * acrescentar um codificador de imagem ao projeto para escrever três arquivos.
  *
  *     node scripts/gerar-icones.mjs
@@ -92,7 +92,7 @@ function escrever(caminho, png) {
  * Empacota um PNG num contêiner ICO.
  *
  * O formato aceita entradas em PNG desde o Vista, então basta o cabeçalho de
- * 22 bytes — não é preciso converter para BMP.
+ * 22 bytes: não é preciso converter para BMP.
  */
 function ico(pngBytes, lado) {
   const cabecalho = Buffer.alloc(22);

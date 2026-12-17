@@ -8,7 +8,7 @@ import { contemPonto, limitesDaPrimitiva, primitivasDoCodigo } from './formas';
  *
  * Existe para que a verificacao de leitura (`/core/verify`) rode identica no
  * Web Worker e no Node dos testes. Um rasterizador que dependesse de canvas
- * tornaria o teste de ida e volta impossivel fora do navegador — e esse teste e
+ * tornaria o teste de ida e volta impossivel fora do navegador, e esse teste e
  * o argumento central do produto.
  *
  * Nao desenha texto (nao ha metrica de fonte aqui) e so desenha imagem se o
@@ -144,7 +144,7 @@ function desenharQr(alvo: Bitmap, no: QrNode, k: number): void {
   /*
    * As bordas de cada modulo saem de `Math.round(origem + i * passo)`, e o fim
    * de um modulo e exatamente o inicio do proximo. Assim o ladrilhamento fecha
-   * sem sobra nem folga mesmo quando o passo cai em fracao de pixel — e o PNG
+   * sem sobra nem folga mesmo quando o passo cai em fracao de pixel, e o PNG
    * nao sai com costura, aquelas linhas claras entre modulos que confundem o
    * scanner.
    */
@@ -258,7 +258,7 @@ export function nosSobrepondoOCodigo(cena: Scene): SceneNode[] {
 
     /*
      * So conta o que e desenhado DEPOIS do codigo. O que vem antes fica por
-     * baixo — a placa de fundo da moldura cobre a peca inteira e nao esconde
+     * baixo: a placa de fundo da moldura cobre a peca inteira e nao esconde
      * modulo nenhum. Ignorar a ordem de pintura acusaria toda moldura.
      */
     const codigos = cena.nodes

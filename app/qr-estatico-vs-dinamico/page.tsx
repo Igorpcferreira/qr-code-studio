@@ -54,7 +54,7 @@ export default function EstaticoVsDinamico() {
             <p>
               Não existe servidor intermediário. Por consequência, não existe nada para desligar. Um QR
               estático impresso numa etiqueta em 2015 continua levando ao mesmo lugar hoje, mesmo que a
-              ferramenta que o gerou tenha fechado. Isso não é generosidade de quem gerou — é uma propriedade
+              ferramenta que o gerou tenha fechado. Isso não é generosidade de quem gerou: é uma propriedade
               do formato.
             </p>
           </Secao>
@@ -66,7 +66,7 @@ export default function EstaticoVsDinamico() {
               o destino real.
             </p>
             <p>
-              É isso que permite trocar o destino depois de imprimir — a única vantagem legítima do modelo. E
+              É isso que permite trocar o destino depois de imprimir: a única vantagem legítima do modelo. E
               é exatamente isso que permite{' '}
               <strong className="text-fg">desligar o código quando a assinatura acaba</strong>, ou quando a
               empresa encerra as atividades. O papel continua na parede; o link morre.
@@ -79,8 +79,8 @@ export default function EstaticoVsDinamico() {
 
           <Secao titulo="Como saber qual você tem">
             <p>
-              Aponte a câmera e olhe o endereço antes de abrir. Se aparecer um domínio que você não reconhece
-              — encurtadores e domínios do próprio gerador — o código é dinâmico e depende daquele serviço. Se
+              Aponte a câmera e olhe o endereço antes de abrir. Se aparecer um domínio que você não reconhece,
+              encurtadores e domínios do próprio gerador, o código é dinâmico e depende daquele serviço. Se
               aparecer o seu endereço, é estático.
             </p>
           </Secao>
@@ -93,7 +93,7 @@ export default function EstaticoVsDinamico() {
             </p>
             <p>
               A consequência é que a aplicação é inteiramente client-side: nenhuma rota de API, nenhum banco,
-              nenhuma conta. O que você digita nunca sai do seu navegador — dá para conferir na aba Rede do
+              nenhuma conta. O que você digita nunca sai do seu navegador: dá para conferir na aba Rede do
               seu próprio navegador, e há teste automatizado que falha se qualquer requisição escapar.
             </p>
             <p>
@@ -106,7 +106,7 @@ export default function EstaticoVsDinamico() {
             <p>
               Depois de aplicar cor, logo ou moldura, o código gerado é{' '}
               <strong className="text-fg">decodificado de volta</strong> e comparado com o que você digitou.
-              Se não bater, a exportação é bloqueada e a causa aparece — isolada por experimento controlado,
+              Se não bater, a exportação é bloqueada e a causa aparece: isolada por experimento controlado,
               não por palpite.
             </p>
             <p>

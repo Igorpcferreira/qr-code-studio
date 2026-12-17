@@ -41,7 +41,7 @@ export interface OpcoesPdf {
   /**
    * Preto 100% K em vez de RGB.
    *
-   * Gráfica e serigrafia rejeitam preto rico — quatro chapas onde bastava uma
+   * Gráfica e serigrafia rejeitam preto rico: quatro chapas onde bastava uma
    * borra o registro e encarece. Nenhum gerador gratuito oferece isso.
    */
   readonly pretoK?: boolean;
@@ -64,7 +64,7 @@ function corPdf(tinta: Paint, pretoK: boolean) {
  *
  * O `drawText` do pdf-lib não expõe o operador `Tc`, então o tracking do board
  * (12% do corpo na chamada de ação) precisa ser aplicado glifo a glifo. São
- * textos curtos — no máximo 24 caracteres — e o custo é irrelevante.
+ * textos curtos, no máximo 24 caracteres, e o custo é irrelevante.
  */
 function desenharTexto(
   pagina: PDFPage,
@@ -106,7 +106,7 @@ function desenharTexto(
  * Desenha o código como retângulos, um por run horizontal.
  *
  * Poderia sair como um `<path>` único via `drawSvgPath`, e ficaria com um
- * objeto só — mas aí a geometria do PDF viraria caixa-preta para os testes.
+ * objeto só, mas aí a geometria do PDF viraria caixa-preta para os testes.
  * Com retângulos, o fluxo de conteúdo pode ser lido de volta e a matriz
  * reconstruída, que é como `pdf.test.ts` prova que o PDF desenha o código certo
  * sem precisar de um rasterizador de PDF. Ainda são 615 caminhos em vez de
@@ -133,7 +133,7 @@ function desenharCodigo(pagina: PDFPage, no: QrNode, x: number, yTopo: number, p
      * Formas com curva saem como caminho, e é o MESMO caminho do SVG: o
      * `drawSvgPath` do pdf-lib translada para (x, y) e inverte o eixo y, que é
      * exatamente a diferença entre a cena e o PDF. Só reta e Bézier cúbica no
-     * caminho — o arco elíptico é onde os interpretadores divergem.
+     * caminho: o arco elíptico é onde os interpretadores divergem.
      */
     const tintas: Record<Tinta, ReturnType<typeof corPdf>> = {
       escuro,
@@ -212,7 +212,7 @@ export async function renderizarPdf(cena: Scene, opcoes: OpcoesPdf = {}): Promis
 
   /*
    * Com papel ajustado a página CRESCE para acomodar o selo; a peça não encolhe.
-   * Quem pede um código de 40 mm precisa receber 40 mm — reescalar para abrir
+   * Quem pede um código de 40 mm precisa receber 40 mm: reescalar para abrir
    * espaço mudaria em silêncio o tamanho impresso, que é justamente o que este
    * produto existe para acertar.
    */

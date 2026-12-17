@@ -7,7 +7,7 @@ import { QUIET_ZONE } from './types';
 /**
  * `create()` devolve o nivel como `{ bit }`, e a numeracao nao segue nem ordem
  * alfabetica nem ordem de robustez. Verificado contra a propria biblioteca em
- * tests/unit/core/qr/create.test.ts — nao reescreva de memoria.
+ * tests/unit/core/qr/create.test.ts: nao reescreva de memoria.
  */
 const NIVEL_POR_BIT: Readonly<Record<number, ErrorCorrection>> = {
   1: 'L',
@@ -58,7 +58,7 @@ function faixaDaVersao(versao: number): 0 | 1 | 2 {
  *
  * Isto existe porque o codificador **nao usa um modo so**: ele quebra o texto e
  * escolhe o mais denso para cada trecho. Sem contar assim, um Pix de 132
- * caracteres apareceria como "132 / 98 bytes" na ficha — impossivel de ler e
+ * caracteres apareceria como "132 / 98 bytes" na ficha: impossivel de ler e
  * falso. Ha teste de propriedade garantindo que o resultado nunca passa da
  * capacidade e nunca caberia na versao anterior.
  */
@@ -128,7 +128,7 @@ export function criarArtefato(conteudo: string, nivel: ErrorCorrection): Resulta
    * Copia para um buffer proprio, indexado explicitamente por y * size + x.
    *
    * Nao chamamos `modules.get()`: a assinatura dela e (linha, coluna), e
-   * escrever `get(x, y)` produz a matriz transposta — um QR espelhado, que
+   * escrever `get(x, y)` produz a matriz transposta: um QR espelhado, que
    * muitos leitores de celular recusam. Como espelhamento preserva os tres
    * padroes de localizacao, o erro passa despercebido a olho nu.
    */

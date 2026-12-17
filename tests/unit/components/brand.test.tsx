@@ -7,7 +7,7 @@ import { SELO_PERMANENCIA } from '@/lib/site';
 
 /**
  * Testes de marcação, sem DOM. `renderToStaticMarkup` basta para o que importa
- * aqui — geometria, contagem de elementos e atributos de acessibilidade — e
+ * aqui (geometria, contagem de elementos e atributos de acessibilidade) e
  * evita trazer uma biblioteca de testes de componente para o projeto.
  * Interação fica com o E2E.
  */
@@ -104,7 +104,7 @@ describe('Icone', () => {
 describe('SeloPermanencia', () => {
   /**
    * O board determina: "nunca reescrever esse texto". O componente não expõe
-   * prop de texto — se expusesse, mais cedo ou mais tarde alguém passaria outro.
+   * prop de texto: se expusesse, mais cedo ou mais tarde alguém passaria outro.
    */
   it('usa o literal do board e não aceita substituição', () => {
     const svg = renderToStaticMarkup(<SeloPermanencia />);

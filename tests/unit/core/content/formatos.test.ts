@@ -187,7 +187,7 @@ describe('montarConteudo', () => {
     expect(r.observacao).toMatch(/Completamos/);
   });
 
-  it('campo vazio não é erro — é quem ainda não digitou', () => {
+  it('campo vazio não é erro: é quem ainda não digitou', () => {
     expect(montarConteudo('url', FORMULARIOS_INICIAIS)).toEqual({
       payload: '',
       problema: null,

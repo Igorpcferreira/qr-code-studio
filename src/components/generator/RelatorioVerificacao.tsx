@@ -7,7 +7,7 @@ import { Aviso } from '@/components/ui/Aviso';
  *
  * A parte que nenhum concorrente entrega: o código gerado foi decodificado de
  * volta e conferido contra o que o usuário digitou. Quando falha, a causa não é
- * palpite — vem de experimentos controlados, e o relatório diz isso
+ * palpite: vem de experimentos controlados, e o relatório diz isso
  * explicitamente para que o usuário saiba o peso da informação.
  */
 

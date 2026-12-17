@@ -10,7 +10,7 @@ import { MAX_REGISTROS, podar } from './registro';
  * guarda objetos sem serializar à mão, o que evita um `JSON.parse` de dado
  * antigo com formato diferente.
  *
- * O histórico **nunca sai do navegador** — o que, de quebra, torna esta camada
+ * O histórico **nunca sai do navegador**: o que, de quebra, torna esta camada
  * mais simples do que seria: não existe sincronização, conflito nem migração
  * entre dispositivos a resolver.
  *
@@ -58,7 +58,7 @@ function abrirBanco(): Promise<IDBDatabase> {
  * Abre o histórico, ou devolve `null` quando não há IndexedDB.
  *
  * Devolver `null` em vez de lançar é deliberado: navegação privada e políticas
- * corporativas desligam o IndexedDB, e nesse caso o produto continua inteiro —
+ * corporativas desligam o IndexedDB, e nesse caso o produto continua inteiro:
  * só não guarda histórico. Perder o gerador por causa de um recurso acessório
  * seria a troca errada.
  */
@@ -88,7 +88,7 @@ export async function abrirHistorico(): Promise<Historico | null> {
       /*
        * A poda acontece na gravação e não na leitura: um banco que só cresce
        * acabaria guardando centenas de logos embutidos, e o usuário nunca
-       * veria o problema — só a quota do navegador veria.
+       * veria o problema: só a quota do navegador veria.
        */
       const registros = await promessa<RegistroHistorico[]>(transacao('readonly').getAll());
       if (registros.length <= MAX_REGISTROS) return;

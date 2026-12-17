@@ -12,7 +12,7 @@ import { DPIS_SUPORTADOS } from '@/lib/units';
  * Tamanho, unidade e DPI.
  *
  * A linha de resumo é o diferencial: além do tamanho, informa a distância
- * máxima de leitura e o lado de cada módulo — e avisa quando o módulo cai
+ * máxima de leitura e o lado de cada módulo, e avisa quando o módulo cai
  * abaixo de 0,4 mm, ponto em que a impressão comum começa a falhar por
  * espalhamento de tinta. Quase nenhum gerador conta isso.
  */

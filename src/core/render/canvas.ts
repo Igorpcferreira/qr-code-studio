@@ -16,7 +16,7 @@ import { rasterizarCena } from './raster';
  *   - `desenharCena`  (Canvas) -> o que o usuario ve e baixa em PNG.
  *
  * Elas so podem divergir em texto e imagem, que por construcao ficam fora da
- * area do codigo — invariante checada por `nosSobrepondoOCodigo`. O incremento
+ * area do codigo: invariante checada por `nosSobrepondoOCodigo`. O incremento
  * 3 fecha o circuito decodificando as duas saidas.
  */
 
@@ -141,7 +141,7 @@ export function desenharCena(ctx: Contexto2D, cena: Scene, pxPorMm: number): voi
  * Decodifica os `ImageNode` e desenha a cena completa.
  *
  * Usa `Image.decode()` e nao `fetch`: o href e sempre um `data:` URI, entao nao
- * ha nada a buscar — e o lint do projeto proibe `fetch` justamente para que
+ * ha nada a buscar, e o lint do projeto proibe `fetch` justamente para que
  * nenhuma requisicao escape sem discussao.
  */
 export async function desenharCenaComImagens(ctx: Contexto2D, cena: Scene, pxPorMm: number): Promise<void> {

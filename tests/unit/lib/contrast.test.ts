@@ -76,7 +76,7 @@ describe('razaoContraste', () => {
 
   /**
    * O board anuncia "18,4 : 1" para Carbon sobre branco. Pela formula WCAG 2.x
-   * o valor e 19,14 — o board esta errado por ~0,7, provavelmente por ter usado
+   * o valor e 19,14: o board esta errado por ~0,7, provavelmente por ter usado
    * luminancia sem correcao de gama. Para Ultramarine ele acerta (7,26 ~ 7,2).
    *
    * Fixamos os valores corretos: uma ferramenta cuja tese e honestidade tecnica
@@ -121,7 +121,7 @@ describe('avaliarContraste', () => {
 
   /**
    * Trava que o brand board nao previu: inverter as duas cores mantem a razao
-   * de contraste identica, entao so o numero jamais detectaria o problema — e
+   * de contraste identica, entao so o numero jamais detectaria o problema, e
    * boa parte dos scanners recusa codigo invertido.
    */
   it('detecta polaridade invertida mesmo com contraste otimo', () => {
@@ -158,7 +158,7 @@ describe('formatarRazao', () => {
 
   /**
    * `toFixed` arredonda o valor binario de verdade, e 2.05 e armazenado como
-   * 2.0499999... — entao sai "2,0", nao "2,1". Registrado como comportamento
+   * 2.0499999...: entao sai "2,0", nao "2,1". Registrado como comportamento
    * conhecido: e uma casa decimal num indicador, nao vale inventar aritmetica
    * decimal para corrigir.
    */

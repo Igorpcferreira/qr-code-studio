@@ -2,7 +2,7 @@ import type { QrArtifact } from './types';
 
 /**
  * `QrArtifact` carrega o metodo `isDark`, e metodo nao atravessa
- * `postMessage` — o algoritmo de clonagem estruturada descarta funcoes.
+ * `postMessage`: o algoritmo de clonagem estruturada descarta funcoes.
  *
  * Serializar e reidratar permite que a `Scene` inteira, molduras inclusive,
  * seja enviada ao Web Worker sem que o worker precise saber como ela foi

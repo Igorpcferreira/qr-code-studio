@@ -12,7 +12,7 @@ export default function QrCodePix() {
   return (
     <PaginaGerador
       titulo="QR Code Pix que não depende de ninguém para funcionar"
-      subtitulo="O BR Code estático carrega chave, nome e cidade dentro do próprio desenho. Não existe redirecionamento nem consulta a servidor — e por isso não existe o que desligar."
+      subtitulo="O BR Code estático carrega chave, nome e cidade dentro do próprio desenho. Não existe redirecionamento nem consulta a servidor, e por isso não existe o que desligar."
     />
   );
 }

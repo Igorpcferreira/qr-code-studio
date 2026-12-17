@@ -1,7 +1,7 @@
 import type { DadosPix, ResultadoConteudo } from './tipos';
 
 /**
- * Pix — BR Code estático.
+ * Pix: BR Code estático.
  *
  * O payload segue o EMV® QR Code Merchant-Presented Mode (EMV-MPM) com o perfil
  * do Banco Central: uma sequência de blocos TLV (identificador de 2 dígitos,
@@ -9,7 +9,7 @@ import type { DadosPix, ResultadoConteudo } from './tipos';
  *
  * Por que este formato é o encaixe exato da tese do produto: um BR Code
  * estático carrega a chave, o nome e a cidade do recebedor **dentro do próprio
- * desenho**. Não existe redirecionamento nem consulta a servidor — o aplicativo
+ * desenho**. Não existe redirecionamento nem consulta a servidor: o aplicativo
  * do banco lê os campos ali mesmo. Um Pix dinâmico, por contraste, codifica uma
  * URL que o banco precisa consultar para descobrir o valor, e essa URL pode ser
  * desligada. O produto só faz o primeiro, e aqui isso é uma propriedade do
@@ -75,7 +75,7 @@ export interface NoTlv {
 /**
  * Identificadores cujo valor é, por sua vez, uma sequência TLV.
  *
- * 26–51 são os templates de conta do comerciante (o Pix usa o 26), 62 é o de
+ * 26 a 51 são os templates de conta do comerciante (o Pix usa o 26), 62 é o de
  * dados adicionais e 64 o de idioma. Fora dessa faixa o valor é texto, e tentar
  * reinterpretá-lo como TLV produziria árvore inventada.
  */
@@ -91,7 +91,7 @@ function bloco(id: string, valor: string): string {
 
 /**
  * Desmonta o payload de volta em blocos. `null` quando o texto não é TLV bem
- * formado — tamanho anunciado maior que o restante, ou cabeçalho não numérico.
+ * formado: tamanho anunciado maior que o restante, ou cabeçalho não numérico.
  */
 export function analisarTlv(texto: string): readonly NoTlv[] | null {
   const nos: NoTlv[] = [];
@@ -134,7 +134,7 @@ export function campoTlv(nos: readonly NoTlv[] | null, caminho: readonly string[
  * Confere o CRC de um BR Code montado.
  *
  * O checksum cobre o payload inteiro **incluindo** o cabeçalho `6304` do
- * próprio campo de CRC — detalhe que a especificação enuncia em uma linha e que
+ * próprio campo de CRC: detalhe que a especificação enuncia em uma linha e que
  * derruba metade das implementações de primeira viagem.
  */
 export function conferirCrc(brCode: string): boolean {
@@ -215,7 +215,7 @@ function cnpjValido(base: string): boolean {
  *
  * Regra de desempate que precisa ser explícita: um celular com DDD e um CPF têm
  * ambos 11 dígitos. A especificação resolve exigindo o telefone em formato
- * internacional (`+55…`), então aqui o `+` é o que decide — sem ele, 11 dígitos
+ * internacional (`+55…`), então aqui o `+` é o que decide: sem ele, 11 dígitos
  * são CPF.
  */
 export function classificarChave(bruto: string): ChavePix | null {
@@ -286,7 +286,7 @@ export interface BrCode {
  * Os identificadores saem em ordem crescente, como a especificação determina.
  * O ponto de iniciação (`01`) fica de fora: ele só é obrigatório quando vale
  * `12` ("use uma vez"), que é caso de código dinâmico. Um estático sem o campo
- * é lido como `11`, reutilizável — que é exatamente o que este produto faz.
+ * é lido como `11`, reutilizável, que é exatamente o que este produto faz.
  */
 export function montarBrCode(dados: DadosPix, chave: ChavePix): BrCode {
   const nome = paraAscii(dados.nome).slice(0, MAX_NOME);
@@ -347,7 +347,7 @@ export function montarPix(dados: DadosPix): ResultadoConteudo {
   }
 
   if (paraAscii(dados.nome).length === 0) {
-    return { ...vazio, problema: 'Informe o nome do recebedor — ele aparece na tela de quem paga.' };
+    return { ...vazio, problema: 'Informe o nome do recebedor, ele aparece na tela de quem paga.' };
   }
   if (paraAscii(dados.cidade).length === 0) {
     return { ...vazio, problema: 'Informe a cidade do recebedor. A especificação exige o campo.' };

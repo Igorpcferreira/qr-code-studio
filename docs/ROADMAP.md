@@ -5,12 +5,12 @@ não se perder.
 
 ---
 
-## ~~Fase 1 — núcleo, renderers, molduras e PDF~~ CONCLUÍDA
+## ~~Fase 1: núcleo, renderers, molduras e PDF~~ CONCLUÍDA
 
 Matriz, display list, verificação de leitura por decodificação, sistema de marca, interface do
 gerador, 14 molduras, PDF vetorial com fontes embutidas, rotas de SEO e PWA offline.
 
-## ~~Fase 2 — tipos de conteúdo~~ CONCLUÍDA
+## ~~Fase 2: tipos de conteúdo~~ CONCLUÍDA
 
 Nove tipos: URL, texto, **Pix (BR Code)**, Wi-Fi, contato (vCard), e-mail, SMS, telefone e
 geolocalização.
@@ -18,14 +18,14 @@ geolocalização.
 O Pix ganhou o segundo nível de verificação que esta seção previa: além de decodificar o desenho de
 volta, o BR Code é remontado a partir do TLV e o CRC-16 é conferido.
 
-## ~~Fase 3 — lote e histórico~~ CONCLUÍDA
+## ~~Fase 3: lote e histórico~~ CONCLUÍDA
 
 CSV → muitos QRs → ZIP, num Web Worker com progresso e verificação por linha. Histórico local em
 IndexedDB, com a configuração inteira restaurável.
 
 ## ~~Forma e cor dos módulos~~ CONCLUÍDA
 
-Cinco formas — clássico, arredondado, pontos, losango e circuito — como lista de primitivas em
+Cinco formas (clássico, arredondado, pontos, losango e circuito) como lista de primitivas em
 unidades de módulo, consumida pelos quatro renderizadores. Paletas prontas e cor própria para os
 marcadores de canto. A verificação de leitura ganhou o experimento que isola a forma como causa.
 
@@ -37,11 +37,11 @@ Nada disto está prometido. É o que a arquitetura já comporta e alguém pediri
 
 ### Lote de Pix
 
-Hoje o lote atende URL e texto — os dois tipos cujo conteúdo é um valor único. Uma planilha de
+Hoje o lote atende URL e texto: os dois tipos cujo conteúdo é um valor único. Uma planilha de
 cobranças (valor e identificador por linha, chave e recebedor fixos) é o próximo caso com demanda
 real, e cai bem no mesmo laço: só o mapeamento de colunas muda.
 
-Um CSV que preenchesse os doze campos de um vCard já seria outra coisa — um mapeador de esquema, não
+Um CSV que preenchesse os doze campos de um vCard já seria outra coisa: um mapeador de esquema, não
 um lote.
 
 ### Logo vetorial no PDF
@@ -72,7 +72,7 @@ sob demanda.
 ### `jsqr` está parado na versão 1.4.0
 
 Sem releases há anos. Mitigado com versão fixada, interface `Decodificador` isolada e a suíte
-própria de ida e volta. Trocar por `zxing-wasm` é reescrever um arquivo — mas custaria 440 KB gzip
+própria de ida e volta. Trocar por `zxing-wasm` é reescrever um arquivo, mas custaria 440 KB gzip
 contra 56 KB, e na investigação os dois concordaram em 24 de 24 casos.
 
 ### O lote é limitado a 2.000 linhas
@@ -83,14 +83,14 @@ todas as peças antes de fechar o ZIP; resolver de verdade exigiria escrever o Z
 
 ### O PNG do lote não usa filtro adaptativo
 
-Todas as linhas saem com filtro zero. Para um desenho de dois tons os filtros do PNG ajudam pouco —
-eles existem para fotografia — mas num lote com moldura colorida haveria alguns por cento a ganhar.
+Todas as linhas saem com filtro zero. Para um desenho de dois tons os filtros do PNG ajudam pouco,
+eles existem para fotografia, mas num lote com moldura colorida haveria alguns por cento a ganhar.
 Não medido, porque o custo do arquivo maior recai sobre o disco do usuário, não sobre a rede.
 
 ### `npm audit` reporta 9 vulnerabilidades high
 
 Todas transitivas e sem correção upstream: `postcss` e `sharp`/libvips via `next`,
-`brace-expansion` → `minimatch` na cadeia do ESLint. Não exploráveis neste projeto — `sharp` não
+`brace-expansion` → `minimatch` na cadeia do ESLint. Não exploráveis neste projeto: `sharp` não
 roda com `images.unoptimized` e export estático, e o `postcss` só processa CSS próprio em build.
 
 ---

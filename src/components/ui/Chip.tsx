@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
 /**
- * Chip selecionável — molduras, chamadas de ação e chips de exportação.
+ * Chip selecionável: molduras, chamadas de ação e chips de exportação.
  *
  * `aria-pressed` em vez de só a classe: sem ele, um leitor de tela anuncia
  * apenas "botão" e o usuário não tem como saber qual moldura está ativa.

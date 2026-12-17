@@ -16,7 +16,7 @@ export const RECUPERACAO_POR_NIVEL: Readonly<Record<ErrorCorrection, number>> = 
  *
  * Tipada como literal de proposito: o brief exige 4 modulos sempre, e zerar a
  * quiet zone e causa comum de falha de leitura. Aqui nao existe o parametro que
- * permitiria mudar isso — a regra e do compilador, nao de revisao de codigo.
+ * permitiria mudar isso: a regra e do compilador, nao de revisao de codigo.
  */
 export const QUIET_ZONE = 4;
 export type QuietZone = typeof QUIET_ZONE;
@@ -38,7 +38,7 @@ export function versaoDosModulos(modulos: number): number {
  * O artefato central: a matriz de modulos mais tudo que a ficha tecnica precisa.
  *
  * Todos os renderers (SVG, PNG, PDF) e a verificacao de leitura consomem isto e
- * nada mais — nenhum deles fala com a biblioteca `qrcode` diretamente.
+ * nada mais: nenhum deles fala com a biblioteca `qrcode` diretamente.
  */
 export interface QrArtifact {
   /**

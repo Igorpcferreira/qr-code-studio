@@ -3,7 +3,7 @@
  *
  * Nota de honestidade tecnica, que a interface tambem exibe: scanners nao usam a
  * razao WCAG, e sim diferenca de refletancia (ISO/IEC 15415). A razao WCAG e um
- * proxy — bom, mas proxy.
+ * proxy: bom, mas proxy.
  *
  * Os dois pontos medidos nesta refatoracao sao coerentes com o limiar de 4:1 do
  * board: #6E7280 sobre branco (4,79:1) decodificou, e #B4B4B4 sobre branco
@@ -11,7 +11,7 @@
  * demais; ha evidencia de que ele separa os casos que testamos.
  *
  * Quem da o veredito final e a verificacao de leitura real (`/core/verify`),
- * porque contraste nao e a unica causa de falha — logo, moldura e densidade de
+ * porque contraste nao e a unica causa de falha: logo, moldura e densidade de
  * modulo tambem derrubam a leitura sem mexer na razao.
  */
 
@@ -79,7 +79,7 @@ export interface VeredictoContraste {
    * O "modulo escuro" ficou mais claro que o "modulo claro".
    *
    * Trava que o brand board nao previu: muitos scanners recusam codigo
-   * invertido, e a razao de contraste sozinha nao detecta isso — inverter duas
+   * invertido, e a razao de contraste sozinha nao detecta isso: inverter duas
    * cores mantem a razao intacta.
    */
   readonly polaridadeInvertida: boolean;

@@ -71,7 +71,7 @@ describe('arredondarPx', () => {
 
 describe('ajustarParaModuloInteiro', () => {
   /**
-   * Modulo em fracao de pixel produz costura no PNG — linhas claras entre
+   * Modulo em fracao de pixel produz costura no PNG: linhas claras entre
    * modulos que atrapalham o scanner. O lado precisa ser multiplo da contagem.
    */
   it('devolve multiplo exato da contagem de modulos', () => {

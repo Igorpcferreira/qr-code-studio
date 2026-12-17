@@ -12,7 +12,7 @@ export default function QrCodeUrl() {
   return (
     <PaginaGerador
       titulo="QR Code de URL, vetorial e sem prazo de validade"
-      subtitulo="Cole o endereço, escolha o tamanho e baixe. O código carrega a URL dentro do próprio desenho — não passa por servidor nenhum e não pode ser desligado."
+      subtitulo="Cole o endereço, escolha o tamanho e baixe. O código carrega a URL dentro do próprio desenho: não passa por servidor nenhum e não pode ser desligado."
     />
   );
 }

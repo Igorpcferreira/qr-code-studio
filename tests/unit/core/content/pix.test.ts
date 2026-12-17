@@ -38,14 +38,14 @@ function montar(patch: Partial<DadosPix> = {}): string {
 describe('CRC-16/CCITT-FALSE', () => {
   /**
    * O vetor canônico. Existem pelo menos cinco CRCs chamados "CCITT" e eles
-   * discordam entre si — este número é o que separa a variante certa das
+   * discordam entre si: este número é o que separa a variante certa das
    * outras quatro, e nenhuma delas devolve 0x29B1 para esta entrada.
    */
   it('devolve 0x29B1 para "123456789"', () => {
     expect(crc16('123456789')).toBe(0x29b1);
   });
 
-  it('devolve 0xFFFF para a entrada vazia — o valor inicial, sem alimentação', () => {
+  it('devolve 0xFFFF para a entrada vazia: o valor inicial, sem alimentação', () => {
     expect(crc16('')).toBe(0xffff);
   });
 
@@ -90,7 +90,7 @@ describe('checksum do BR Code', () => {
 
   /**
    * O CRC cobre o payload inteiro **incluindo** o cabeçalho `6304`. Trocar um
-   * caractere qualquer do meio precisa invalidar — sem isto o checksum estaria
+   * caractere qualquer do meio precisa invalidar: sem isto o checksum estaria
    * cobrindo só a si mesmo e passaria despercebido.
    */
   it('quebra quando qualquer caractere do corpo muda', () => {
@@ -147,7 +147,7 @@ describe('chave Pix', () => {
 describe('montagem', () => {
   it('reduz acento a ASCII, como manda o conjunto de caracteres do EMV', () => {
     // O travessão não tem equivalente ASCII e some; o espaço duplo que ele deixa é colapsado.
-    expect(paraAscii('São João — Açaí')).toBe('Sao Joao Acai');
+    expect(paraAscii('São João \u2014 Açaí')).toBe('Sao Joao Acai');
 
     const nos = analisarTlv(montar());
     expect(campoTlv(nos, ['59'])).toBe('Padaria Sao Joao');
@@ -197,7 +197,7 @@ describe('montagem', () => {
 
   /**
    * O ponto de iniciação (campo 01) só é obrigatório quando vale `12`, que
-   * significa "use uma vez" — a marca de um código dinâmico. Um estático não
+   * significa "use uma vez": a marca de um código dinâmico. Um estático não
    * pode carregá-lo.
    */
   it('não emite o ponto de iniciação de uso único', () => {
@@ -261,7 +261,7 @@ describe('conferirBrCode', () => {
 /**
  * O circuito completo, que é o argumento do produto aplicado ao Pix: montar o
  * payload, virar matriz, virar pixels, decodificar de volta e conferir que o
- * BR Code que voltou continua válido — CRC e campos.
+ * BR Code que voltou continua válido: CRC e campos.
  */
 describe('ida e volta pelo QR', () => {
   it('sobrevive a virar desenho e voltar', () => {

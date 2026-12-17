@@ -125,7 +125,7 @@ describe('rasterizarCena', () => {
   });
 
   /**
-   * Modulo em fracao de pixel e a origem das costuras — linhas claras entre
+   * Modulo em fracao de pixel e a origem das costuras: linhas claras entre
    * modulos que atrapalham o scanner. Aqui a exigencia e mais forte que "sem
    * costura": nenhum pixel pode ficar sem ser pintado.
    */

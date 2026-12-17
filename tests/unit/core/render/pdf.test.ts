@@ -37,7 +37,7 @@ function opcoesMoldura(extra: Partial<OpcoesMoldura> = {}): OpcoesMoldura {
  * Extrai e descomprime os fluxos do PDF.
  *
  * O PDF é um formato lido por máquina, então dá para verificar o que ele
- * desenha sem rasterizador nenhum — que é o motivo de o código sair como
+ * desenha sem rasterizador nenhum, que é o motivo de o código sair como
  * retângulos explícitos e não como um `<path>` opaco.
  */
 function fluxos(pdf: Uint8Array): string {
@@ -121,7 +121,7 @@ function retangulos(conteudo: string): Retangulo[] {
  * Índice da placa clara do código: o quadrado de lado igual ao do QR.
  *
  * Procura de trás para frente porque o fundo da cena pode ter exatamente as
- * mesmas medidas — numa cena sem moldura ele tem — e a placa é sempre desenhada
+ * mesmas medidas, numa cena sem moldura ele tem, e a placa é sempre desenhada
  * depois dele.
  */
 function indiceDaPlaca(rects: Retangulo[], ladoMm: number): number {
@@ -216,7 +216,7 @@ describe('geometria do código', () => {
   });
 
   /**
-   * As formas com curva não saem como retângulo — saem como caminho, o MESMO
+   * As formas com curva não saem como retângulo: saem como caminho, o MESMO
    * que o SVG entrega. O que este teste protege é a transformação: o
    * `drawSvgPath` do pdf-lib inverte o eixo y e aplica a escala, e um erro aí
    * produziria um código espelhado ou fora da placa, que nenhum outro teste

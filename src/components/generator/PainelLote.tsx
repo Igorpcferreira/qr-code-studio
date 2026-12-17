@@ -17,13 +17,13 @@ import type { EstadoGerador } from '@/state/reducer';
  * Geração em lote a partir de CSV.
  *
  * O modelo mental é "configure uma peça, aplique a muitas": tudo que está na
- * tela — nível, tamanho, cor, moldura, opções de gráfica — vira a configuração
+ * tela (nível, tamanho, cor, moldura, opções de gráfica) vira a configuração
  * do lote, e a planilha entra só com o conteúdo. Um segundo formulário de
  * configuração aqui seria a mesma interface duas vezes, com a chance de as
  * duas divergirem.
  *
- * O arquivo é lido com `File.text()` e nunca sai da máquina. Não existe upload
- * — não existe servidor para onde subir.
+ * O arquivo é lido com `File.text()` e nunca sai da máquina. Não existe upload:
+ * não existe servidor para onde subir.
  */
 
 const MODELO_CSV = [
@@ -133,8 +133,7 @@ export function PainelLote({ base }: PainelLoteProps) {
         </h2>
         <p className="type-small text-fg-muted max-w-[70ch]">
           Uma planilha CSV vira muitos códigos, empacotados num ZIP. Cada peça usa exatamente a configuração
-          acima — nível, tamanho, cor, moldura. O arquivo é lido no seu navegador e não sobe para lugar
-          nenhum.
+          acima: nível, tamanho, cor, moldura. O arquivo é lido no seu navegador e não sobe para lugar nenhum.
         </p>
       </div>
 
@@ -178,7 +177,7 @@ export function PainelLote({ base }: PainelLoteProps) {
           <div className="border-hairline flex flex-col gap-3 border p-4">
             <p className="type-small text-fg">
               <strong>{fmt.numero(linhas.length)}</strong> linhas prontas
-              {comCabecalho ? ', com cabeçalho reconhecido' : ', sem cabeçalho — a primeira linha é dado'}.
+              {comCabecalho ? ', com cabeçalho reconhecido' : ', sem cabeçalho, a primeira linha é dado'}.
             </p>
             <ul className="type-mono text-fg-muted flex flex-col gap-1">
               {linhas.slice(0, 3).map((l) => (

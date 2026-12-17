@@ -70,14 +70,14 @@ Consequências:
 ### Por que `{ kind: 'qr' }` e não `{ kind: 'path', d }`
 
 O plano original guardava o caminho já resolvido. Com ele pronto, o rasterizador precisaria de um
-interpretador completo de SVG path para poder verificar a leitura — justamente a feature que
+interpretador completo de SVG path para poder verificar a leitura: justamente a feature que
 sustenta o produto. Guardando o artefato, cada renderer resolve como lhe convém: o SVG emite um
 `<path>` único, o rasterizador percorre módulos, o PDF desenha retângulos.
 
 ### Forma dos módulos: primitivas, não desenho por renderer
 
 `core/render/formas.ts` estende a mesma ideia um nível abaixo. São 5 formas × 4 consumidores (SVG,
-Canvas, PDF e o rasterizador puro) — 20 implementações que precisariam concordar, e a que
+Canvas, PDF e o rasterizador puro): 20 implementações que precisariam concordar, e a que
 divergisse seria a da verificação, que é quem responde ao usuário se o código lê.
 
 A forma produz uma lista de primitivas **em unidades de módulo**, com a quiet zone já somada:
@@ -91,8 +91,8 @@ type Primitiva =
 
 Cada consumidor lê a mesma lista: SVG e PDF pelo **mesmo** caminho (`camadasDasPrimitivas`), o
 Canvas pelo mesmo caminho via `Path2D`, e o rasterizador por `contemPonto`, teste analítico por
-pixel. Três primitivas bastam para as cinco formas, e nenhuma delas exige interpretador de caminho
-— que é o que mantém o rasterizador puro e rodando no Node.
+pixel. Três primitivas bastam para as cinco formas, e nenhuma delas exige interpretador de caminho,
+que é o que mantém o rasterizador puro e rodando no Node.
 
 Duas regras não negociáveis, ambas de leitura e não de estética:
 
@@ -102,12 +102,12 @@ Duas regras não negociáveis, ambas de leitura e não de estética:
 - **O marcador de localização continua sólido.** O detector procura a razão 1:1:3:1:1 varrendo
   linhas retas sobre ele. Arredondar o contorno preserva a razão; trocá-lo por círculos soltos a
   destrói. O raio do canto tem teto calculado: acima de 1,707 módulo o arco descobre o centro do
-  módulo de canto, e com a folga exigida o teto cai para 1,19 — daí o 1,05 usado.
+  módulo de canto, e com a folga exigida o teto cai para 1,19: daí o 1,05 usado.
 
 A tinta `claro` existe porque o miolo do marcador é vazado: anel cheio, retângulo claro por dentro,
 miolo por cima. Vazar de verdade exigiria regra par-ímpar, que PDF e rasterizador tratariam
 diferente. Por isso `camadasDasPrimitivas` preserva a **ordem de pintura** em vez de agrupar por
-cor — agrupar por cor devolveria o anel por cima do vazado, e os três marcadores sairiam sólidos.
+cor: agrupar por cor devolveria o anel por cima do vazado, e os três marcadores sairiam sólidos.
 
 Quando a forma é a clássica e os marcadores não têm cor própria, todos os renderers seguem pelo
 caminho antigo, com fusão de runs: o SVG continua saindo como **um único objeto** e o PDF como
@@ -129,7 +129,7 @@ De propósito, com papéis distintos:
 | `rasterizarCena` (puro, sem DOM) | Node e Web Worker | verificação de leitura e testes |
 | `desenharCena` (Canvas2D)        | navegador         | prévia na tela e exportação PNG |
 
-Só podem divergir em texto e imagem, que por construção ficam fora da área do código —
+Só podem divergir em texto e imagem, que por construção ficam fora da área do código:
 invariante checada por `nosSobrepondoOCodigo()`, que também protege a regra de que a chamada de
 ação é impressa ao lado, nunca por cima.
 
@@ -148,14 +148,14 @@ errorCorrectionLevel  →  { bit: number }, não a letra   (L=1, M=0, Q=3, H=2)
 modules.get(row, col) →  number, e LINHA PRIMEIRO
 ```
 
-A segunda é a mais perigosa do projeto. Escrever `get(x, y)` produz a matriz **transposta** — um
+A segunda é a mais perigosa do projeto. Escrever `get(x, y)` produz a matriz **transposta**: um
 QR espelhado. O erro é traiçoeiro porque a transposição mantém os três padrões de localização nos
 cantos certos, e jsQR e ZXing leem espelhado sem reclamar: só parte dos leitores de celular
 falha. Por isso `create.ts` copia `modules.data` e indexa explicitamente por `y * size + x`, e há
 teste ancorado no **módulo escuro** do ISO/IEC 18004, que fica sempre em `(coluna 8, linha
 size − 8)`.
 
-A tabela de capacidade também não é API pública — só existe em `qrcode/lib/core/version.js`. Por
+A tabela de capacidade também não é API pública: só existe em `qrcode/lib/core/version.js`. Por
 isso `core/qr/capacity.ts` tem tabela própria, guardada por dois testes: cross-check das 160
 células contra a biblioteca, e verificação comportamental de fronteira independente da origem.
 
@@ -166,14 +166,14 @@ codificador **não usa um modo só**: ele quebra o conteúdo em segmentos e esco
 Alfanumérico ou Byte para cada um. Um Pix de 132 caracteres cabe numa versão cuja capacidade em modo
 Byte é 98, porque dígito custa 3,33 bits em vez de 8.
 
-Por isso existe a segunda tabela, `CODEWORDS_DE_DADOS` — o tamanho do contêiner — e o artefato
+Por isso existe a segunda tabela, `CODEWORDS_DE_DADOS`, o tamanho do contêiner, e o artefato
 carrega `usedBits` e `dataBits`. A ficha técnica compara os dois, e é essa comparação que impede
 "132 / 98 bytes", que é exatamente o tipo de número impossível que o projeto corrige no material de
 origem.
 
 `usedBits` soma, por segmento, os 4 bits do indicador de modo, o indicador de contagem de caracteres
 (Tabela 3 do ISO/IEC 18004) e os bits de dados. Duas guardas: nunca passa da capacidade da versão, e
-nunca caberia na versão anterior — a segunda é o que pega uma tabela de indicadores subestimada.
+nunca caberia na versão anterior: a segunda é o que pega uma tabela de indicadores subestimada.
 
 ---
 
@@ -181,7 +181,7 @@ nunca caberia na versão anterior — a segunda é o que pega uma tabela de indi
 
 `verificarLeitura(cena)` recorta a cena para a região do código, rasteriza, decodifica e compara
 com o payload. O recorte é o que um scanner de fato enxerga, e resolve um problema concreto:
-molduras que repetem o código — grade recortável e display de mesa — apresentam vários conjuntos
+molduras que repetem o código, grade recortável e display de mesa, apresentam vários conjuntos
 de padrões de localização na mesma imagem, e o decodificador não sabe qual seguir.
 
 Quando falha, o diagnóstico vem de **experimentos controlados**, não de heurística: remove o
@@ -191,7 +191,7 @@ primeiro que faz o código voltar a ler é a causa isolada por eliminação, e o
 
 A forma do módulo entrou nessa lista pelo mesmo motivo que o logo: é personalização capaz de
 quebrar a leitura sem estragar nada que se veja. Se o mesmo conteúdo, no mesmo tamanho e com as
-mesmas cores, volta a ler com módulo quadrado, então quem derrubou foi a estilização — e não há o
+mesmas cores, volta a ler com módulo quadrado, então quem derrubou foi a estilização, e não há o
 que discutir sobre isso.
 
 Polaridade invertida é checada antes de tudo, sem experimento: inverter as duas cores mantém a
@@ -200,7 +200,7 @@ razão de contraste idêntica, então nenhum teste de cor a distinguiria. O deco
 
 A medição de margem de dano usa **o mesmo recorte**, e não a peça inteira. Sem isso o quadrado de
 oclusão ficaria centrado no papel em vez do código, e a mesma matriz reportaria tolerâncias
-diferentes só por trocar a moldura — um número que muda sem o código mudar não informa nada.
+diferentes só por trocar a moldura: um número que muda sem o código mudar não informa nada.
 
 Tudo isso vive num Web Worker (`core/verify/worker.ts`) com debounce e política de
 último-pedido-vence. A `Scene` inteira viaja para lá; só o `QrArtifact` precisa ser desidratado e
@@ -229,7 +229,7 @@ teste próprio:
 sobreviveu ao desenho; remontar o TLV e conferir o CRC prova que a string é um Pix válido. São
 dois defeitos diferentes e nenhum cobre o outro.
 
-Os dígitos verificadores de CPF e CNPJ também são conferidos — inclusive pela regra alfanumérica
+Os dígitos verificadores de CPF e CNPJ também são conferidos, inclusive pela regra alfanumérica
 de julho de 2026, que degrada para a conta antiga no caso numérico. Uma chave com um dígito
 trocado gera um QR perfeitamente legível para um destino que não existe, e o erro só apareceria na
 hora de pagar.
@@ -243,7 +243,7 @@ decodificação, não por inspeção da string.
 ## Lote
 
 `core/batch/` cobra a fatura da tese arquitetural: como a composição é função pura, gerar mil peças
-é um laço. O módulo **reaproveita `derivar`**, a mesma cadeia que alimenta a prévia — e isso é o
+é um laço. O módulo **reaproveita `derivar`**, a mesma cadeia que alimenta a prévia, e isso é o
 ponto, não um atalho. É o que garante que a peça do lote seja idêntica à que o usuário viu antes de
 mandar processar; uma segunda implementação da composição, ainda que fiel hoje, poderia divergir
 amanhã, e a divergência só apareceria depois de mil etiquetas impressas.
@@ -258,14 +258,14 @@ Três formatos escritos à mão, sem dependência nova:
 
 O CSV detecta ponto e vírgula (o que o Excel em pt-BR grava, porque a vírgula é decimal) e remove o
 BOM. Cabeçalho só é reconhecido por nome de coluna conhecido: chutar por heurística descartaria em
-silêncio a primeira linha de um arquivo sem cabeçalho — o erro mais caro possível aqui, porque some
+silêncio a primeira linha de um arquivo sem cabeçalho: o erro mais caro possível aqui, porque some
 um QR e ninguém percebe.
 
 O ZIP tem **data de modificação fixa**, então a mesma entrada produz o mesmo arquivo. É a mesma
 decisão do identificador da ficha técnica, que sai do conteúdo e não do relógio.
 
 Tudo roda num Web Worker e **sem DOM**: SVG é string, PNG passa pelo codificador próprio, e a
-verificação usa o rasterizador puro. Cada linha é decodificada de volta antes de entrar no pacote —
+verificação usa o rasterizador puro. Cada linha é decodificada de volta antes de entrar no pacote:
 o código que não lê fica de fora do ZIP e aparece no relatório com o número da linha na planilha.
 
 ---
@@ -274,16 +274,16 @@ o código que não lê fica de fora do ZIP e aparece no relatório com o número
 
 `core/history/` é dividido por testabilidade, não por camada:
 
-- `registro.ts` — identidade, rótulo e poda. Funções puras, cobertas no Node. São as três decisões
+- `registro.ts`: identidade, rótulo e poda. Funções puras, cobertas no Node. São as três decisões
   que podem estar erradas.
-- `db.ts` — IndexedDB. O único arquivo do módulo que depende do navegador, coberto por E2E que
+- `db.ts`: IndexedDB. O único arquivo do módulo que depende do navegador, coberto por E2E que
   recarrega a página.
 
 IndexedDB e não `localStorage`: uma configuração com logo embutido é um `data:` URI de centenas de
 KB, e o teto de 5 MB estoura em poucas entradas.
 
 O identificador do registro sai da **configuração inteira** (FNV-1a sobre o estado serializado),
-então duas configurações idênticas colapsam num registro só — sem isso, cada tecla digitada depois
+então duas configurações idênticas colapsam num registro só: sem isso, cada tecla digitada depois
 de um código pronto viraria uma entrada nova. Só grava depois que a verificação confirma a leitura:
 guardar configuração quebrada encheria a lista do que ninguém quer de volta.
 
@@ -301,7 +301,7 @@ cada tecla.
 
 Os **nove formulários ficam vivos ao mesmo tempo**. Guardar só o do tipo corrente faria quem
 espiasse outro tipo perder o que digitou, e um vCard leva doze campos. São nove objetos minúsculos
-de string — o custo é irrelevante perto do atrito.
+de string: o custo é irrelevante perto do atrito.
 
 A ação de escrita é uma união **distribuída sobre o tipo de conteúdo**:
 
@@ -323,7 +323,7 @@ Regras de coerência moram no reducer, e existem para impedir arquivo quebrado:
 - **Restaurar do histórico substitui o estado inteiro**, sem merge: um registro é uma configuração
   que já funcionou, e misturá-la com a atual produziria uma terceira que ninguém verificou. As
   chaves ausentes ganham o padrão, e é por isso que um registro gravado antes das formas continua
-  restaurável — ele volta como clássico.
+  restaurável: ele volta como clássico.
 - **`corOlhos: null` não é uma cor**, é "acompanhe o módulo escuro". Guardar a cor concreta faria o
   marcador congelar quando o usuário trocasse a cor dos módulos.
 
@@ -378,5 +378,5 @@ Regras que não dependem de disciplina humana:
 | Selo de permanência literal      | constante única, sem prop de texto no componente, com teste travando o literal                                                                       |
 | Ficha técnica com números reais  | tabela ISO/IEC 18004 com dois testes de guarda                                                                                                       |
 | Patch no formulário errado       | união distribuída sobre `TipoConteudo`: erro de compilação, não de execução                                                                          |
-| Peça de lote igual à da prévia   | o lote chama `derivar`, a mesma função da tela — não existe segunda composição                                                                       |
+| Peça de lote igual à da prévia   | o lote chama `derivar`, a mesma função da tela: não existe segunda composição                                                                       |
 | ZIP reproduzível                 | data de modificação fixa, com teste comparando duas execuções byte a byte                                                                            |

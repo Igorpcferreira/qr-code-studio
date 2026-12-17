@@ -2,7 +2,7 @@
  * Tipos de conteúdo.
  *
  * Um QR Code carrega uma string e nada mais. O que faz a câmera abrir a rede
- * Wi-Fi em vez de mostrar texto é a convenção de formato dentro dessa string —
+ * Wi-Fi em vez de mostrar texto é a convenção de formato dentro dessa string:
  * `WIFI:`, `mailto:`, `BEGIN:VCARD`, o payload EMV do Pix. Este módulo é
  * inteiramente sobre montar essas strings corretamente.
  *
@@ -72,7 +72,7 @@ export interface DadosPix {
   readonly chave: string;
   readonly nome: string;
   readonly cidade: string;
-  /** Em reais, como digitado. Vazio significa valor livre — quem paga escolhe. */
+  /** Em reais, como digitado. Vazio significa valor livre: quem paga escolhe. */
   readonly valor: string;
   /** `txid`. Vazio vira `***`, que a especificação define como "não informado". */
   readonly identificador: string;
@@ -83,7 +83,7 @@ export interface DadosPix {
  * Um formulário por tipo, todos vivos ao mesmo tempo.
  *
  * Guardar só o tipo corrente faria o usuário perder o que digitou ao espiar
- * outro tipo. São nove objetos minúsculos de string — o custo de manter todos
+ * outro tipo. São nove objetos minúsculos de string: o custo de manter todos
  * é irrelevante perto do atrito de digitar um vCard duas vezes.
  */
 export interface Formularios {
@@ -131,7 +131,7 @@ export const FORMULARIOS_INICIAIS: Formularios = {
  * `Result` de novo, como em `criarArtefato`, e pela mesma razão: um formulário
  * pela metade é estado normal de quem está digitando, não exceção.
  *
- * `problema` bloqueia a codificação. `observacao` não — é o canal para dizer
+ * `problema` bloqueia a codificação. `observacao` não: é o canal para dizer
  * "completamos com https://" ou "sem valor definido, quem paga escolhe".
  */
 export interface ResultadoConteudo {

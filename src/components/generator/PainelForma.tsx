@@ -10,7 +10,7 @@ import { Chip } from '@/components/ui/Chip';
  *
  * O ícone de cada chip não é um desenho feito à mão: é a própria função de
  * geometria rodando sobre uma matriz de amostra. Escolher a forma pelo botão
- * errado seria fácil se o ícone fosse aproximado — aqui o que se vê no chip é,
+ * errado seria fácil se o ícone fosse aproximado: aqui o que se vê no chip é,
  * literalmente, o que vai para o arquivo.
  */
 
@@ -78,7 +78,7 @@ export function PainelForma({ forma, onForma }: PainelFormaProps) {
 
       {forma === 'quadrado' ? null : (
         <p className="type-small text-fg-muted">
-          Os três marcadores de canto continuam sendo peça sólida em qualquer forma — é por eles que o scanner
+          Os três marcadores de canto continuam sendo peça sólida em qualquer forma: é por eles que o scanner
           acha o código.{' '}
           <strong className="text-fg font-semibold">A verificação de leitura confirma abaixo</strong>, com o
           desenho exato que vai para o arquivo.

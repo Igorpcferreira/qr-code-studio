@@ -7,7 +7,7 @@ import type { InputHTMLAttributes, ReactNode } from 'react';
  * Campo de texto com os três estados do board: vazio, válido e inválido.
  *
  * A mensagem de ajuda é ligada ao input por `aria-describedby` e a de erro
- * também recebe `role="alert"` — o brief exige as duas coisas, e sem elas quem
+ * também recebe `role="alert"`: o brief exige as duas coisas, e sem elas quem
  * usa leitor de tela descobre o erro só ao tentar enviar.
  */
 

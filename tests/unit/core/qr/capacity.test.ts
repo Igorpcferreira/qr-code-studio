@@ -24,7 +24,7 @@ const Mode = require('qrcode/lib/core/mode.js') as Record<string, unknown>;
 
 describe('tabela de capacidade', () => {
   /**
-   * Guarda 1 — deriva. A tabela e copia de API privada do `qrcode`; se um
+   * Guarda 1: deriva. A tabela e copia de API privada do `qrcode`; se um
    * upgrade mudar qualquer celula, este teste quebra antes de a ficha tecnica
    * exibir um numero errado.
    */
@@ -45,7 +45,7 @@ describe('tabela de capacidade', () => {
   /**
    * A segunda tabela, com a mesma politica de guarda. `Mode.MIXED` faz a
    * biblioteca devolver a capacidade total em bits, sem descontar indicador de
-   * modo nem de contagem — que e exatamente o tamanho do contentor.
+   * modo nem de contagem, que e exatamente o tamanho do contentor.
    */
   it('confere as 160 celulas de codewords de dados contra a biblioteca', () => {
     const divergencias: string[] = [];
@@ -78,13 +78,13 @@ describe('tabela de capacidade', () => {
   });
 
   /**
-   * Guarda 2 — comportamento. Independente da origem da tabela: se os numeros
+   * Guarda 2: comportamento. Independente da origem da tabela: se os numeros
    * estao certos, exatamente `capacidade` bytes cabem naquela versao e um byte
    * a mais nao cabe.
    *
    * Caracteres minusculos forcam o modo Byte: o conjunto alfanumerico do padrao
    * so tem maiusculas, digitos e nove simbolos, e o otimizador da biblioteca
-   * escolheria Alphanumeric — que tem capacidade maior — se usassemos 'X'.
+   * escolheria Alphanumeric, que tem capacidade maior, se usassemos 'X'.
    */
   it('a capacidade e a fronteira real de cada versao', () => {
     const falhas: string[] = [];

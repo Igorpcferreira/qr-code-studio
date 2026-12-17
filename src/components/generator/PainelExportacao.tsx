@@ -20,7 +20,7 @@ import { ajustarParaModuloInteiro, arredondarPx } from '@/lib/units';
  *
  * A regra que o brief pediu e que quase ninguém aplicaria: **se a verificação
  * de leitura falhar, o download é bloqueado**. Entregar um arquivo que não lê
- * seria pior do que não entregar nada — o usuário só descobriria depois de
+ * seria pior do que não entregar nada: o usuário só descobriria depois de
  * mandar imprimir mil etiquetas.
  *
  * São duas peças com um estado só: os botões ficam no palco, ao lado do código
@@ -108,7 +108,7 @@ export function AcoesExportacao({
       /*
        * O lado é ajustado para caber um número inteiro de pixels por módulo.
        * Medido no incremento 3: um código decodifica a 1 px por módulo e falha
-       * a 1,5 — fração distorce a borda e produz costura.
+       * a 1,5: fração distorce a borda e produz costura.
        */
       const lado = ajustarParaModuloInteiro(arredondarPx(ladoPx), modulosComQuietZone);
 
@@ -132,7 +132,7 @@ export function AcoesExportacao({
     <div className="flex flex-col gap-4">
       {bloqueado ? (
         <Aviso tom="erro" titulo="Exportação bloqueada">
-          O código gerado não passou na verificação de leitura. Ajuste a configuração antes de baixar — um
+          O código gerado não passou na verificação de leitura. Ajuste a configuração antes de baixar: um
           arquivo que não lê custa mais caro depois de impresso.
         </Aviso>
       ) : null}

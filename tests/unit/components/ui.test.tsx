@@ -30,7 +30,7 @@ describe('Botao', () => {
     ).toContain('disabled');
   });
 
-  it('nao declara foco proprio — o global cuida disso', () => {
+  it('nao declara foco proprio: o global cuida disso', () => {
     // Duplicar o anel de foco por componente abriria espaço para divergência.
     expect(renderToStaticMarkup(<Botao>x</Botao>)).not.toContain('focus-visible:outline');
   });
@@ -108,7 +108,7 @@ describe('ControleSegmentado', () => {
   /**
    * WCAG 2.5.3 (Label in Name): o nome acessível precisa conter o texto visível.
    * Trocar "L" por "Correção L, recupera 7%" faria comando de voz e leitor de
-   * tela discordarem do que está na tela — o rótulo vem primeiro, a descrição
+   * tela discordarem do que está na tela: o rótulo vem primeiro, a descrição
    * complementa.
    */
   it('o nome acessível começa pelo rótulo visível', () => {
@@ -171,7 +171,7 @@ describe('Caixa', () => {
 
   it('mostra o estado em texto, não só em cor', () => {
     expect(renderToStaticMarkup(<Caixa rotulo="x" marcada onChange={() => {}} />)).toContain('ATIVO');
-    expect(renderToStaticMarkup(<Caixa rotulo="x" marcada={false} onChange={() => {}} />)).toContain('—');
+    expect(renderToStaticMarkup(<Caixa rotulo="x" marcada={false} onChange={() => {}} />)).toContain('-');
   });
 });
 

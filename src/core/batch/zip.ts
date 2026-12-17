@@ -7,7 +7,7 @@
  * resolver um formato que cabe em cem linhas. O que o produto precisa é o
  * subconjunto mínimo: entradas sem pasta, sem criptografia, sem ZIP64.
  *
- * A compressão vem de `CompressionStream('deflate-raw')`, que é da plataforma —
+ * A compressão vem de `CompressionStream('deflate-raw')`, que é da plataforma:
  * o navegador já tem um deflate, e embutir um segundo seria desperdício.
  *
  * **Saída determinística:** a data de modificação é fixa. Um ZIP cujo conteúdo

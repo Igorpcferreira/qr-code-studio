@@ -17,7 +17,7 @@ import type { AcaoGerador } from '@/state/reducer';
  * Recebe o `despachar` em vez de trinta callbacks. Os outros painéis expõem uma
  * função por campo porque têm três ou quatro; aqui são nove formulários e
  * dezenas de campos, e a fileira de props viraria ruído sem ganhar nenhuma
- * garantia — a ação já é tipada por tipo de conteúdo em `AcaoFormulario`.
+ * garantia: a ação já é tipada por tipo de conteúdo em `AcaoFormulario`.
  */
 
 const OPCOES_TIPO = DEFINICOES_CONTEUDO.map((d) => ({
@@ -95,7 +95,7 @@ export function PainelConteudo({
             placeholder="Qualquer texto"
             rows={4}
             value={formularios.texto.valor}
-            ajuda="Vai literalmente para dentro do desenho — inclusive acentos e quebras de linha."
+            ajuda="Vai literalmente para dentro do desenho, inclusive acentos e quebras de linha."
             onChange={(e) =>
               despachar({ tipo: 'formulario', conteudo: 'texto', patch: { valor: e.target.value } })
             }
@@ -400,7 +400,7 @@ export function PainelConteudo({
 
       {/*
        * O problema aparece uma vez só. Os formulários que já mostram a
-       * mensagem no próprio campo (URL, telefone, Pix) não a repetem aqui —
+       * mensagem no próprio campo (URL, telefone, Pix) não a repetem aqui:
        * dizer duas vezes a mesma coisa faz o leitor de tela anunciar duas.
        */}
       {problema !== null && tipo !== 'url' && tipo !== 'telefone' && tipo !== 'pix' ? (

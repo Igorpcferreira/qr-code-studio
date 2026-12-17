@@ -10,8 +10,8 @@ import type { Veredicto } from './verify';
  *
  * A `Scene` viaja quase inteira; so o `QrArtifact` precisa perder o metodo
  * `isDark` no caminho, porque a clonagem estruturada do `postMessage` descarta
- * funcoes. Assim o worker verifica qualquer cena — inclusive as molduras do
- * incremento 6 — sem precisar saber como ela foi composta.
+ * funcoes. Assim o worker verifica qualquer cena, inclusive as molduras do
+ * incremento 6, sem precisar saber como ela foi composta.
  */
 
 export type QrNodeSerializado = Omit<QrNode, 'artifact'> & { readonly artifact: ArtefatoSerializado };

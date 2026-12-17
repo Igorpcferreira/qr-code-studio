@@ -110,7 +110,7 @@ describe('gerarItem', () => {
 
   /**
    * A verificação por linha é o que impede um ZIP com mil arquivos dos quais
-   * três não leem — defeito que ninguém descobre antes da impressão.
+   * três não leem: defeito que ninguém descobre antes da impressão.
    */
   it('com verificação, o código ilegível não é empacotado', async () => {
     const semContraste: EstadoGerador = { ...BASE, corEscura: '#dddddd', corClara: '#ffffff' };
@@ -123,7 +123,7 @@ describe('gerarItem', () => {
     expect(comVerificacao.item.ok).toBe(false);
     expect(comVerificacao.entrada).toBeNull();
 
-    // Sem verificar, o mesmo arquivo sairia — é a opção que o painel oferece.
+    // Sem verificar, o mesmo arquivo sairia: é a opção que o painel oferece.
     const sem = await gerarItem(linha('https://a.com'), {
       base: semContraste,
       formato: 'svg',

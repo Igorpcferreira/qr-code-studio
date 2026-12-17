@@ -35,7 +35,7 @@ export function alturaFicha(lado: number): number {
  *
  * Forma e cor dos marcadores atravessam as catorze molduras por aqui, e é o
  * ponto: nenhuma delas precisou aprender o que é um losango ou uma trilha de
- * circuito — elas colocam o nó, e o renderizador desenha.
+ * circuito: elas colocam o nó, e o renderizador desenha.
  */
 export function noCodigo(o: OpcoesMoldura, x: number, y: number, lado = o.ladoCodigoMm): SceneNode {
   return {
@@ -94,7 +94,7 @@ export function noTexto(o: OpcoesTexto): SceneNode {
  *
  * A linha de base fica a 70% da altura da faixa. Sem métrica de fonte não há
  * como centralizar opticamente; 70% aproxima bem para caixa alta, que é o único
- * caso — a chamada é sempre em maiúsculas.
+ * caso: a chamada é sempre em maiúsculas.
  */
 export function faixaChamada(
   o: OpcoesMoldura,

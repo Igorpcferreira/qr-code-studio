@@ -43,7 +43,7 @@ const PALETAS: Readonly<Record<VarianteLogo, Paleta>> = {
   app: { a: '#FFFFFF', b: '#2C36F0', fundo: '#2C36F0' },
 };
 
-/** Um localizador: anel externo, vão e núcleo — sempre três retângulos. */
+/** Um localizador: anel externo, vão e núcleo, sempre três retângulos. */
 function Localizador({ x, y, paleta }: { x: number; y: number; paleta: Paleta }) {
   return (
     <>
@@ -73,7 +73,7 @@ export function Logo({ size = 40, variant = 'padrao', title, className }: LogoPr
   /*
    * A regra de escala do board é implementada, não documentada: "Abaixo de
    * 16 px o vão interno colapsa: use o ícone de aplicativo cheio, nunca o
-   * símbolo aberto." Num símbolo de 16 px o anel tem 0,98 px — some na
+   * símbolo aberto." Num símbolo de 16 px o anel tem 0,98 px: some na
    * rasterização. O ícone cheio tem fundo sólido e sobrevive.
    */
   const efetiva: VarianteLogo = size < LIMIAR_ICONE_CHEIO_PX ? 'app' : variant;

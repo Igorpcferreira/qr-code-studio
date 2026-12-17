@@ -124,7 +124,7 @@ describe('criarZip', () => {
   /**
    * Saída determinística: a data de modificação é fixa. A mesma decisão já
    * vale para o identificador da ficha técnica, que sai do conteúdo e não do
-   * relógio — um artefato reproduzível é conferível.
+   * relógio: um artefato reproduzível é conferível.
    */
   it('a mesma entrada produz o mesmo arquivo', async () => {
     const entradas = [{ nome: 'a.svg', dados: codificador.encode('<svg/>') }];

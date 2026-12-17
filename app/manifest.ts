@@ -11,7 +11,7 @@ export const dynamic = 'force-static';
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${SITE_NAME} — QR estático, vetorial, de graça`,
+    name: `${SITE_NAME}: QR estático, vetorial, de graça`,
     short_name: SITE_NAME,
     description: 'Gerador de QR Code estático que funciona offline. O conteúdo nunca sai do seu navegador.',
     start_url: '/',

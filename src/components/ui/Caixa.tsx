@@ -3,13 +3,13 @@
 import { useId } from 'react';
 
 /**
- * Caixa de marcação — as opções de PDF do board (marcas de corte, sangria,
+ * Caixa de marcação: as opções de PDF do board (marcas de corte, sangria,
  * ficha no rodapé).
  *
  * A chave desenhada é decorativa; quem carrega o estado é um `<input
  * type="checkbox">` de verdade, apenas visualmente escondido. Trocar o input
  * nativo por uma `<div>` com `role` custaria a semântica de formulário, o
- * suporte a teclado e o comportamento de leitor de tela — tudo para desenhar um
+ * suporte a teclado e o comportamento de leitor de tela: tudo para desenhar um
  * quadrado que o CSS desenha de qualquer jeito.
  */
 
@@ -59,7 +59,7 @@ export function Caixa({ rotulo, descricao, marcada, onChange, disabled, classNam
         )}
       </span>
 
-      <span className="type-mono text-accent-link ml-auto">{marcada ? 'ATIVO' : '—'}</span>
+      <span className="type-mono text-accent-link ml-auto">{marcada ? 'ATIVO' : '-'}</span>
     </label>
   );
 }

@@ -3,8 +3,8 @@ import type { QrArtifact } from './types';
 /**
  * Limites do logo central.
  *
- * O numero que o mercado repete — "com correcao H o logo pode cobrir 25% da
- * area" — nao passa em decodificador nenhum. Ele confunde 30% de recuperacao de
+ * O numero que o mercado repete, "com correcao H o logo pode cobrir 25% da
+ * area", nao passa em decodificador nenhum. Ele confunde 30% de recuperacao de
  * **codewords** com 30% de **area**, ignorando que uma oclusao central concentra
  * o dano em blocos contiguos.
  *
@@ -17,7 +17,7 @@ import type { QrArtifact } from './types';
  *   H       v     v     v     x
  *
  * Dai o teto de 16%: o limite real fica em 20%, e 16% deixa margem. Ainda
- * assim, quem decide e a verificacao de leitura sobre o desenho final — este
+ * assim, quem decide e a verificacao de leitura sobre o desenho final: este
  * limite so evita que o usuario perca tempo numa configuracao condenada.
  *
  * IMPORTANTE: a area e relativa a **matriz**, nao ao artefato com a quiet zone.
@@ -71,7 +71,7 @@ export function avaliarLogo(artefato: QrArtifact, ladoDoCodigoMm: number, ladoLo
 
     /*
      * Trunca para baixo, nao arredonda. `toFixed` levaria 13,26 para "13,3",
-     * e o valor sugerido passaria do proprio limite — a sugestao seria recusada
+     * e o valor sugerido passaria do proprio limite: a sugestao seria recusada
      * pela funcao que a produziu.
      */
     const sugerido = Math.floor(maximo * 10) / 10;

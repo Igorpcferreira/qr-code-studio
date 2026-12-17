@@ -14,7 +14,7 @@ import { DPI_PADRAO, converter } from '@/lib/units';
  * `useReducer` e não uma biblioteca de estado: isto é um único objeto de
  * configuração, ninguém escreve nele de fora da árvore, e o custo real de
  * performance está na cadeia derivada (matriz → cena → verificação), que se
- * resolve com `useMemo` e Web Worker — não com store.
+ * resolve com `useMemo` e Web Worker: não com store.
  */
 
 export interface LogoSelecionado {
@@ -84,7 +84,7 @@ export const CHAMADAS_SUGERIDAS = ['ESCANEIE-ME', 'APONTE A CÂMERA', 'VER REGIS
 /**
  * Pares de cor prontos para o código.
  *
- * Todos escuros sobre claro, sem exceção — inclusive o de placa eletrônica,
+ * Todos escuros sobre claro, sem exceção, inclusive o de placa eletrônica,
  * que o olho pediria invertido. É a regra do board e é regra de leitura:
  * scanner com `dontInvert` recusa código claro sobre fundo escuro, e a
  * verificação desta casa reprovaria o par antes de o usuário exportar.
@@ -174,7 +174,7 @@ export function reducer(estado: EstadoGerador, acao: AcaoGerador): EstadoGerador
     case 'nivel': {
       /*
        * Logo central só é viável em H. Baixar o nível com um logo aplicado
-       * produziria um código que não lê, então o logo sai junto — melhor
+       * produziria um código que não lê, então o logo sai junto: melhor
        * perder o logo explicitamente do que exportar um arquivo quebrado.
        */
       const logo = acao.valor === 'H' ? estado.logo : null;
@@ -196,7 +196,7 @@ export function reducer(estado: EstadoGerador, acao: AcaoGerador): EstadoGerador
       /*
        * Em milímetros o tamanho físico é a fonte da verdade e o DPI só muda a
        * resolução. Em pixels, manter o número e trocar o DPI mudaria o tamanho
-       * impresso sem o usuário pedir — então o valor é reconvertido.
+       * impresso sem o usuário pedir: então o valor é reconvertido.
        */
       if (estado.unidade === 'mm') return { ...estado, dpi: acao.valor };
       const mm = converter(estado.lado, 'px', 'mm', estado.dpi);

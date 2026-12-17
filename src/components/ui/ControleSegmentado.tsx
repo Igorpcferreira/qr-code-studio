@@ -4,7 +4,7 @@ import { useId } from 'react';
 import type { ReactNode } from 'react';
 
 /**
- * Controle segmentado — o seletor de correção de erro, de unidade e de DPI.
+ * Controle segmentado: o seletor de correção de erro, de unidade e de DPI.
  *
  * Implementado como `radiogroup` com navegação por setas, não como fileira de
  * botões: um leitor de tela precisa anunciar "opção 4 de 4, selecionada", e o
@@ -26,7 +26,7 @@ export interface ControleSegmentadoProps<T extends string> {
   /** Nó livre à direita da legenda, para a legenda de trade-off do board. */
   apoio?: ReactNode;
   /**
-   * `grade` para conjuntos que não cabem numa linha — os nove tipos de
+   * `grade` para conjuntos que não cabem numa linha: os nove tipos de
    * conteúdo. É só disposição: a semântica de `radiogroup` e a navegação por
    * setas continuam idênticas, que é o motivo de não existir um segundo
    * componente para isso.

@@ -1,10 +1,10 @@
-# Plano técnico — refatoração do QR Code Studio
+# Plano técnico: refatoração do QR Code Studio
 
 > Documento de aprovação da Etapa 2. Nada é implementado antes do seu "pode seguir".
 > Escrito depois da investigação da Etapa 1, com todos os números medidos em experimentos reais.
 >
 > **Registro histórico.** As três fases foram entregues nos incrementos 1 a 13. Onde a
-> implementação divergiu deste plano — e ela divergiu em vários pontos, sempre por um motivo —
+> implementação divergiu deste plano (e ela divergiu em vários pontos, sempre por um motivo)
 > a decisão final está em [ARQUITETURA.md](ARQUITETURA.md) e o percurso em
 > [HANDOFF.md](HANDOFF.md). Em caso de conflito, este documento **não** é o que vale.
 
@@ -19,7 +19,7 @@ Vindas da Etapa 1 e das suas respostas:
 | Framework        | Next.js 16, App Router, `output: 'export'`                                                          | aprovado                           |
 | Fonte no PDF     | Subset da marca, chunk carregado sob demanda                                                        | aprovado                           |
 | Limite de logo   | Teto de 16% de área, só em H, exportação bloqueada se a verificação falhar                          | aprovado                           |
-| Escopo extra     | Molduras 9–14 · PDF preto 100% K/spot · Teste de dano simulado · PWA offline + distância de leitura | aprovado                           |
+| Escopo extra     | Molduras 9 a 14 · PDF preto 100% K/spot · Teste de dano simulado · PWA offline + distância de leitura | aprovado                           |
 | Estado           | `useReducer` + Context, sem Zustand                                                                 | argumentado na Etapa 1             |
 | Decodificador    | `jsqr` (56 KB gzip) em Web Worker, não `zxing-wasm` (440 KB gzip)                                   | medido: concordaram em 24/24 casos |
 | Renderização SVG | `<path>` único com runs horizontais                                                                 | medido: 69,7 KB → 8,2 KB           |
@@ -89,9 +89,9 @@ export type Paint = { rgb: string; cmyk?: [number, number, number, number] };
 O que isso compra:
 
 - **Cada moldura é escrita uma vez**, como função pura `(QrArtifact, FrameOptions) => Scene`. Testável sem DOM, sem canvas, sem PDF.
-- Os três renderers ficam triviais e sem lógica de negócio — um `switch` sobre `kind`.
+- Os três renderers ficam triviais e sem lógica de negócio: um `switch` sobre `kind`.
 - O `Paint` com CMYK opcional é o que viabiliza o **preto 100% K** sem duplicar as molduras: SVG e PNG leem `rgb`, o PDF lê `cmyk` quando o usuário marca a opção.
-- A verificação de leitura roda sobre a `Scene` **já composta com moldura e logo** — que é o artefato que o usuário realmente vai imprimir, não sobre o QR nu.
+- A verificação de leitura roda sobre a `Scene` **já composta com moldura e logo**, que é o artefato que o usuário realmente vai imprimir, não sobre o QR nu.
 - Milímetro como unidade base, não pixel: o produto é para impressão. Pixel vira uma conversão de saída (`px = mm / 25.4 * dpi`), não a fonte da verdade.
 
 **Ajuste que proponho ao `QrArtifact` do brief.** Você especificou `matrix: boolean[][]`. Sugiro `Uint8Array` plana com acessor, e mantenho tudo o mais:
@@ -152,7 +152,7 @@ Uma diferença em relação ao esboço do brief: **`/core/scene` é novo** (just
 
 ---
 
-## 3. Dependências — versões verificadas hoje
+## 3. Dependências: versões verificadas hoje
 
 Consultadas no registry em 25/07/2026. O brief dizia "Next.js 15+"; o atual é o **16**.
 
@@ -160,8 +160,8 @@ Consultadas no registry em 25/07/2026. O brief dizia "Next.js 15+"; o atual é o
 
 | Pacote                | Versão  | Papel                                    | Custo no cliente      |
 | --------------------- | ------- | ---------------------------------------- | --------------------- |
-| `next`                | 16.2.12 | App Router, export estático              | —                     |
-| `react` / `react-dom` | 19.2.8  |                                          | —                     |
+| `next`                | 16.2.12 | App Router, export estático              | -                     |
+| `react` / `react-dom` | 19.2.8  |                                          | -                     |
 | `qrcode`              | 1.5.4   | só `create()`, entrada `browser`         | ~12 KB gzip           |
 | `jsqr`                | 1.4.0   | verificação de leitura, dentro do Worker | 56 KB gzip            |
 | `pdf-lib`             | 1.17.1  | PDF vetorial                             | 202 KB gzip, **lazy** |
@@ -171,21 +171,21 @@ Consultadas no registry em 25/07/2026. O brief dizia "Next.js 15+"; o atual é o
 
 `typescript` 5.9.3 · `tailwindcss` 4.3.3 + `@tailwindcss/postcss` 4.3.3 · `vitest` 4.1.10 + `@vitest/coverage-v8` · `@playwright/test` 1.62.0 · `eslint` 10.8.0 + `eslint-config-next` 16.2.12 · `prettier` 3.9.6 · `happy-dom` 20.11.1.
 
-> **Correção ao que escrevi antes:** a `latest` do `typescript` é a **7.0.2**, que é a reescrita em Go (`tsgo`). Fico na linha 5 — **5.9.3** — porque o ferramental de lint com tipos e o `next build` ainda não têm suporte estabelecido para a 7. Migrar depois é trocar uma linha; começar na 7 seria importar instabilidade para dentro do incremento 0.
+> **Correção ao que escrevi antes:** a `latest` do `typescript` é a **7.0.2**, que é a reescrita em Go (`tsgo`). Fico na linha 5, **5.9.3**, porque o ferramental de lint com tipos e o `next build` ainda não têm suporte estabelecido para a 7. Migrar depois é trocar uma linha; começar na 7 seria importar instabilidade para dentro do incremento 0.
 
 **Sai:** `vite`, `@vitejs/plugin-react`, `@types/qrcode` (escrevo os tipos na fronteira do `create()`, que é onde as armadilhas estão), toda a `src/styles/global.css`.
 
-**Fica:** o [.npmrc](../.npmrc). Sem ele o npm desta máquina cai num registry corporativo que devolve 404 em `jsqr` e `pdf-lib` — bati nisso na investigação.
+**Fica:** o [.npmrc](../.npmrc). Sem ele o npm desta máquina cai num registry corporativo que devolve 404 em `jsqr` e `pdf-lib`: bati nisso na investigação.
 
 ### Sobre `jsqr` estar parado na 1.4.0
 
-É a fraqueza da escolha e não vou esconder: último release há anos. Mitigação em três camadas — versão **fixada sem `^`**, nossa suíte de ida e volta cobrindo os 4 níveis × 14 molduras × com e sem logo (qualquer regressão quebra o CI), e a interface `Decoder` isolada em `verify/decode.ts`, de modo que trocar por `zxing-wasm` é reescrever um arquivo. Testei os dois lado a lado: **concordaram em 24/24 casos**, então a robustez extra do WASM não se pagaria a 440 KB gzip.
+É a fraqueza da escolha e não vou esconder: último release há anos. Mitigação em três camadas: versão **fixada sem `^`**, nossa suíte de ida e volta cobrindo os 4 níveis × 14 molduras × com e sem logo (qualquer regressão quebra o CI), e a interface `Decoder` isolada em `verify/decode.ts`, de modo que trocar por `zxing-wasm` é reescrever um arquivo. Testei os dois lado a lado: **concordaram em 24/24 casos**, então a robustez extra do WASM não se pagaria a 440 KB gzip.
 
 ---
 
 ## 4. Design system
 
-### 4.1 Tokens — Tailwind 4, `@theme`
+### 4.1 Tokens: Tailwind 4, `@theme`
 
 Valores literais do board, sem interpretação:
 
@@ -210,7 +210,7 @@ Valores literais do board, sem interpretação:
 
 ### 4.2 Tipografia
 
-Carregada por `next/font/google`, que **baixa e auto-hospeda em tempo de build** — nenhuma requisição a `fonts.gstatic.com` em runtime, o que sustenta a promessa de que nada sai do navegador.
+Carregada por `next/font/google`, que **baixa e auto-hospeda em tempo de build**: nenhuma requisição a `fonts.gstatic.com` em runtime, o que sustenta a promessa de que nada sai do navegador.
 
 ```ts
 const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], display: 'swap', variable: '--font-display' });
@@ -228,7 +228,7 @@ const plexMono = IBM_Plex_Mono({
 });
 ```
 
-**Correção ao board:** ele pede `Archivo Expanded` via `<link>`, mas essa família **não existe no Google Fonts** — a requisição do próprio board retorna HTTP 400, então hoje ele renderiza em Archivo normal. A largura expandida existe como **eixo `wdth` (62–125) da variável Archivo**. Entrego o que o board quis (`axes: ['wdth']` + `font-stretch` nos títulos), que é mais fiel que o que o board escreveu.
+**Correção ao board:** ele pede `Archivo Expanded` via `<link>`, mas essa família **não existe no Google Fonts**: a requisição do próprio board retorna HTTP 400, então hoje ele renderiza em Archivo normal. A largura expandida existe como **eixo `wdth` (62 a 125) da variável Archivo**. Entrego o que o board quis (`axes: ['wdth']` + `font-stretch` nos títulos), que é mais fiel que o que o board escreveu.
 
 A escala (`DISPLAY 60/62 −3%` … `MONO 13/20`) vira utilitários `@utility` nomeados, com `font-variant-numeric: tabular-nums` embutido no mono. Nenhum tamanho solto no JSX.
 
@@ -238,33 +238,33 @@ A escala (`DISPLAY 60/62 −3%` … `MONO 13/20`) vira utilitários `@utility` n
 
 A **regra de escala do board é implementada, não documentada**: abaixo de 16px o componente troca sozinho para o ícone de aplicativo cheio (fundo Ultramarine, localizadores brancos), porque o vão interno colapsa. Um teste unitário verifica a troca no limiar.
 
-Geração de `favicon.ico`, `icon.svg`, `apple-icon.png` e `opengraph-image.png` — as três últimas via as convenções nativas de arquivo do App Router, o que evita um passo de build manual.
+Geração de `favicon.ico`, `icon.svg`, `apple-icon.png` e `opengraph-image.png`: as três últimas via as convenções nativas de arquivo do App Router, o que evita um passo de build manual.
 
 ### 4.4 Ícones
 
-Os 8 do board (baixar, copiar, vetor, imprimir, cor, tamanho, correção, cadeado), transcritos em `Icone.tsx` a partir dos `path` exatos do arquivo. Grid 24, traço 2, `fill="none"`, cantos retos. Conjunto fechado, tipado por união de string — sem biblioteca externa.
+Os 8 do board (baixar, copiar, vetor, imprimir, cor, tamanho, correção, cadeado), transcritos em `Icone.tsx` a partir dos `path` exatos do arquivo. Grid 24, traço 2, `fill="none"`, cantos retos. Conjunto fechado, tipado por união de string: sem biblioteca externa.
 
-### 4.5 Modo escuro — a trava que o brief não mencionou
+### 4.5 Modo escuro: a trava que o brief não mencionou
 
 O board é explícito e vou codificar isso:
 
 > _"No modo escuro, invertemos apenas a interface. O código continua escuro sobre claro para não falhar em scanners."_
 
-A cor dos módulos é independente do tema da UI. Além disso, um **aviso de polaridade** que o board não previu: se o usuário escolher um módulo escuro mais claro que o módulo claro, avisar — muitos scanners não leem código invertido, e a razão de contraste sozinha não detecta essa inversão.
+A cor dos módulos é independente do tema da UI. Além disso, um **aviso de polaridade** que o board não previu: se o usuário escolher um módulo escuro mais claro que o módulo claro, avisar, muitos scanners não leem código invertido, e a razão de contraste sozinha não detecta essa inversão.
 
 ---
 
-## 5. Regras técnicas — como cada uma é implementada
+## 5. Regras técnicas, como cada uma é implementada
 
 ### 5.1 Contraste
 
 `lib/contrast.ts`: luminância relativa WCAG, razão `(L1+0.05)/(L2+0.05)`. Limiar de aviso em 4:1 conforme o board.
 
-Scanners usam diferença de refletância (ISO/IEC 15415), não a razão WCAG — então o número é um proxy, e a interface diz isso.
+Scanners usam diferença de refletância (ISO/IEC 15415), não a razão WCAG: então o número é um proxy, e a interface diz isso.
 
 **Correção ao que afirmei na Etapa 1.** Eu havia estimado o par `#6E7280` sobre branco em ≈3,5:1 e concluído que ele "reprovava no limiar e mesmo assim decodificava". Calculado de verdade, esse par dá **4,79:1** e portanto **passa** no limiar; o par que falhou (`#B4B4B4`) dá **2,07:1**, não 1,9:1. Os dois pontos que medi são **coerentes com o limiar de 4:1**, e não evidência de que ele seja conservador demais. Os valores agora estão ancorados em teste (`tests/unit/lib/contrast.test.ts`).
 
-O texto do aviso continua o do board — _"abaixo de 4:1 o código pode falhar em scanners"_ — e **quem dá o veredito final é a verificação real**, porque contraste não é a única causa de falha: logo, moldura e densidade de módulo derrubam a leitura sem alterar a razão.
+O texto do aviso continua o do board, _"abaixo de 4:1 o código pode falhar em scanners"_, e **quem dá o veredito final é a verificação real**, porque contraste não é a única causa de falha: logo, moldura e densidade de módulo derrubam a leitura sem alterar a razão.
 
 **Segunda imprecisão do board.** Ele anuncia `18,4 : 1` para Carbon sobre branco; pela fórmula WCAG 2.x o valor é **19,14**. O desenho do componente é mantido, o número passa a ser calculado.
 
@@ -285,32 +285,32 @@ O "25% com correção H" que todo concorrente publica **não passa em nenhum dos
 
 ### 5.3 Zona de silêncio
 
-`quietZone: 4` é tipo literal em `QrArtifact`, sem parâmetro que permita alterar. (O código atual usa `margin: 2` — já está em violação hoje.)
+`quietZone: 4` é tipo literal em `QrArtifact`, sem parâmetro que permita alterar. (O código atual usa `margin: 2`, já está em violação hoje.)
 
 ### 5.4 Nada sai do navegador
 
-Fontes auto-hospedadas em build, sem analytics, sem CDN, sem rota de API, `output: 'export'`. **Um teste E2E do Playwright intercepta toda requisição de rede durante um fluxo completo** — digitar, gerar, personalizar, exportar nos três formatos — e falha se qualquer uma sair da própria origem. A promessa vira teste automatizado, não parágrafo de README.
+Fontes auto-hospedadas em build, sem analytics, sem CDN, sem rota de API, `output: 'export'`. **Um teste E2E do Playwright intercepta toda requisição de rede durante um fluxo completo** (digitar, gerar, personalizar, exportar nos três formatos) e falha se qualquer uma sair da própria origem. A promessa vira teste automatizado, não parágrafo de README.
 
 ---
 
 ## 6. Os quatro extras aprovados
 
-### 6.1 Molduras 9–14
+### 6.1 Molduras 9 a 14
 
 Somam-se às 8 do board, todas como funções puras `=> Scene`:
 
-9. **Hang tag de roupa** — furo de cordão marcado, formato vertical de etiqueta. _O caso de uso que originou o projeto._
-10. **Grade N-up** — 2×2, 3×3 ou 4×6 numa A4, com linhas de recorte entre as células.
-11. **Cartão de visita** — 90×50 mm, QR + linha de texto.
-12. **Display de mesa dobrável** — dois lados, linha de dobra pontilhada.
-13. **Cartaz** — A4/A5, título em Display + subtítulo + QR grande.
-14. **Faixa horizontal** — QR à esquerda, chamada à direita.
+9. **Hang tag de roupa**: furo de cordão marcado, formato vertical de etiqueta. _O caso de uso que originou o projeto._
+10. **Grade N-up**: 2×2, 3×3 ou 4×6 numa A4, com linhas de recorte entre as células.
+11. **Cartão de visita**: 90×50 mm, QR + linha de texto.
+12. **Display de mesa dobrável**: dois lados, linha de dobra pontilhada.
+13. **Cartaz**: A4/A5, título em Display + subtítulo + QR grande.
+14. **Faixa horizontal**: QR à esquerda, chamada à direita.
 
 A regra da chamada de ação (**máximo 24 caracteres, sempre caixa alta, sempre impressa e nunca codificada**) é validada no reducer e coberta por teste: o payload do QR jamais contém o texto da chamada.
 
 ### 6.2 PDF em preto 100% K / cor spot
 
-O `Paint` da `Scene` já carrega CMYK. Com a opção ligada, `renderPdf` usa `cmyk(0,0,0,1)` em vez de `rgb(0,0,0)` — gráfica e serigrafia rejeitam preto rico. É pouca implementação e nenhum gerador gratuito entrega. O painel avisa que a opção converte a saída para uma única chapa.
+O `Paint` da `Scene` já carrega CMYK. Com a opção ligada, `renderPdf` usa `cmyk(0,0,0,1)` em vez de `rgb(0,0,0)`: gráfica e serigrafia rejeitam preto rico. É pouca implementação e nenhum gerador gratuito entrega. O painel avisa que a opção converte a saída para uma única chapa.
 
 ### 6.3 Teste de dano simulado
 
@@ -318,18 +318,18 @@ Extensão da verificação: sobre o `ImageData` já composto, aplicar degradaç�
 
 | Eixo              | Faixa         | Saída                        |
 | ----------------- | ------------- | ---------------------------- |
-| Oclusão aleatória | 0–40% da área | "lê com até 22% de dano"     |
-| Ruído gaussiano   | σ 0–64        | "tolera impressão granulada" |
-| Borrão box        | raio 0–6 px   | "lê fora de foco até raio 4" |
-| Rotação           | 0–45°         | "lê inclinado até 30°"       |
+| Oclusão aleatória | 0 a 40% da área | "lê com até 22% de dano"     |
+| Ruído gaussiano   | σ 0 a 64        | "tolera impressão granulada" |
+| Borrão box        | raio 0 a 6 px   | "lê fora de foco até raio 4" |
+| Rotação           | 0 a 45°         | "lê inclinado até 30°"       |
 
 Roda no mesmo Worker, depois da verificação básica, sem bloquear a UI. Vira uma linha na ficha técnica: `MARGEM DE DANO 22%`.
 
 ### 6.4 PWA offline + distância de leitura
 
-Service worker escrito à mão (~60 linhas) — sem `next-pwa`, que está defasado para o Next 16 e traria peso para um problema simples. Precache do export estático, estratégia _cache-first_ com atualização em segundo plano. O app passa a funcionar sem rede depois da primeira visita: **"não depende deste site" deixa de ser slogan e vira comportamento.**
+Service worker escrito à mão (~60 linhas): sem `next-pwa`, que está defasado para o Next 16 e traria peso para um problema simples. Precache do export estático, estratégia _cache-first_ com atualização em segundo plano. O app passa a funcionar sem rede depois da primeira visita: **"não depende deste site" deixa de ser slogan e vira comportamento.**
 
-`lib/scan-distance.ts` calcula, a partir do lado e do DPI: distância máxima de leitura (regra de 10:1), lado mínimo recomendado para uma distância alvo, e o tamanho do módulo em mm — avisando abaixo de 0,4 mm, onde a impressão comum começa a falhar.
+`lib/scan-distance.ts` calcula, a partir do lado e do DPI: distância máxima de leitura (regra de 10:1), lado mínimo recomendado para uma distância alvo, e o tamanho do módulo em mm, avisando abaixo de 0,4 mm, onde a impressão comum começa a falhar.
 
 ---
 
@@ -359,7 +359,7 @@ Cada um termina com diff, `npm run check` verde e **parada para sua validação 
 
 | #     | Entrega                                  | Contém                                                                                                                                                                                                          |
 | ----- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **0** | Fundação                                 | Next 16 + TS strict + Tailwind 4 + tokens, ESLint/Prettier, Vitest, Playwright, `npm run check`, GitHub Actions. Vite e `global.css` removidos. App ainda não funciona — é andaime.                             |
+| **0** | Fundação                                 | Next 16 + TS strict + Tailwind 4 + tokens, ESLint/Prettier, Vitest, Playwright, `npm run check`, GitHub Actions. Vite e `global.css` removidos. App ainda não funciona: é andaime.                             |
 | **1** | `/core/qr` + `/lib`                      | `QrArtifact`, tabela de capacidade + teste das 160 células, contraste, unidades, distância de leitura. **Primeiro ponto em que o risco principal é eliminado.**                                                 |
 | **2** | `/core/scene` + `/core/render` SVG e PNG | Display list, `renderSvg` com path único, `renderCanvas`. Teste de equivalência pixel a pixel.                                                                                                                  |
 | **3** | `/core/verify`                           | Worker, jsQR, ida e volta nos 4 níveis, logo, dano simulado.                                                                                                                                                    |
@@ -379,15 +379,15 @@ Cada um termina com diff, `npm run check` verde e **parada para sua validação 
 | Tabela de capacidade em API privada do `qrcode`                           | baixa                        | tabela própria + teste cruzado que quebra no upgrade                                                     |
 | Chunk de PDF pesado (~570 KB gzip)                                        | baixa                        | `import()` no clique, estado de carregamento, não afeta first-load nem Lighthouse                        |
 | Molduras divergirem entre SVG e PDF                                       | **eliminado por construção** | uma `Scene`, três renderers burros                                                                       |
-| 14 molduras × 4 níveis × 2 (logo) = 112 casos de ida e volta lentos no CI | média                        | matriz reduzida no pré-commit, completa no CI; medi 4–28 ms por decodificação, o conjunto fecha em ~10 s |
+| 14 molduras × 4 níveis × 2 (logo) = 112 casos de ida e volta lentos no CI | média                        | matriz reduzida no pré-commit, completa no CI; medi 4 a 28 ms por decodificação, o conjunto fecha em ~10 s |
 | Lighthouse < 95 por causa das fontes                                      | baixa                        | `display: 'swap'`, subset latin, auto-hospedagem, preload só do Display                                  |
 
 ---
 
-## 10. Pendências — resolvidas em 25/07/2026
+## 10. Pendências: resolvidas em 25/07/2026
 
-1. **Tag do estado atual** — autorizada e executada. `v1.0.0` aponta para `9f06e6b`, publicada no `origin`.
-2. **Números da ficha técnica** — confirmado: o desenho do board é mantido pixel a pixel, os valores passam a ser calculados de verdade a partir da tabela ISO/IEC 18004.
-3. **Domínio de produção** — deploy na Vercel. Em vez de fixar uma URL, `sitemap.ts`, `robots.ts` e as canônicas leem `NEXT_PUBLIC_SITE_URL`, com fallback para `VERCEL_PROJECT_PRODUCTION_URL` (injetada pela própria Vercel no build) e, por último, `http://localhost:3000`. Assim o preview e a produção ficam corretos sem nenhuma edição de código.
+1. **Tag do estado atual**: autorizada e executada. `v1.0.0` aponta para `9f06e6b`, publicada no `origin`.
+2. **Números da ficha técnica**: confirmado: o desenho do board é mantido pixel a pixel, os valores passam a ser calculados de verdade a partir da tabela ISO/IEC 18004.
+3. **Domínio de produção**: deploy na Vercel. Em vez de fixar uma URL, `sitemap.ts`, `robots.ts` e as canônicas leem `NEXT_PUBLIC_SITE_URL`, com fallback para `VERCEL_PROJECT_PRODUCTION_URL` (injetada pela própria Vercel no build) e, por último, `http://localhost:3000`. Assim o preview e a produção ficam corretos sem nenhuma edição de código.
 
 Plano aprovado. Execução a partir do incremento 0.

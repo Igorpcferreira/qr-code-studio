@@ -5,7 +5,7 @@ import type { Scene } from '@/core/scene/types';
 /**
  * Prévia do código.
  *
- * Mostra exatamente o SVG que o usuário vai baixar — mesma função de
+ * Mostra exatamente o SVG que o usuário vai baixar: mesma função de
  * renderização, mesmo arquivo. Nada de um desenho "de tela" que diverge do
  * arquivo exportado.
  *

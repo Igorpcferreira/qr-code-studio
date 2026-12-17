@@ -4,7 +4,7 @@ import type { Decodificador } from './decode';
 /**
  * Teste de dano simulado.
  *
- * A verificacao basica responde sim ou nao. Esta responde **quanto** — aplica
+ * A verificacao basica responde sim ou nao. Esta responde **quanto**: aplica
  * degradacoes crescentes e reporta ate onde o codigo continua legivel. E a
  * diferenca entre "seu codigo funciona" e "seu codigo aguenta 22% de dano",
  * que e a informacao de que alguem imprimindo em etiqueta precisa.
@@ -213,7 +213,7 @@ const EIXOS: readonly Eixo[] = [
  * Eixos do relatorio padrao.
  *
  * `rotacao` fica de fora: medido, ela satura em 45 graus nos quatro niveis de
- * correcao — o que era de se esperar, porque os tres padroes de localizacao
+ * correcao: o que era de se esperar, porque os tres padroes de localizacao
  * existem justamente para tornar o QR invariante a rotacao. Um numero que sai
  * igual para toda configuracao nao informa nada, so enche o relatorio. O eixo
  * continua disponivel para quem pedir explicitamente.

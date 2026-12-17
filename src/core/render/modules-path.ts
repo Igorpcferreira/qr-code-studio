@@ -9,7 +9,7 @@ import type { QrArtifact } from '../qr/types';
  * 8,6 KB, uma reducao de 8,1x.
  *
  * Depois do gzip a diferenca encolhe muito (3,1 KB contra 2,0 KB), e por isso o
- * argumento de peso nao e o tamanho do arquivo — e que o designer abre no
+ * argumento de peso nao e o tamanho do arquivo, e que o designer abre no
  * Illustrator **1 objeto em vez de 1.256**. E a diferenca entre um arquivo
  * editavel e um que trava a prancheta.
  *

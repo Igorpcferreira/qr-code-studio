@@ -13,7 +13,7 @@ import type { EstadoGerador } from '@/state/reducer';
 /**
  * Histórico local.
  *
- * Guarda a configuração inteira — conteúdo, cor, moldura, logo embutido — de
+ * Guarda a configuração inteira (conteúdo, cor, moldura, logo embutido) de
  * cada código que passou na verificação de leitura, e a devolve com um clique.
  * Fica no IndexedDB do próprio navegador e não sai dele: não há conta, não há
  * sincronização e não há nada para vazar.
@@ -124,7 +124,7 @@ export function PainelHistorico({ estado, verificado, payload, aoRestaurar }: Pa
           Histórico
         </h2>
         <p className="type-small text-fg-muted max-w-[70ch]">
-          As configurações que passaram na verificação ficam guardadas neste navegador — com cor, moldura e
+          As configurações que passaram na verificação ficam guardadas neste navegador, com cor, moldura e
           logo. Nada é enviado a lugar nenhum, e apagar aqui apaga de verdade.
         </p>
       </div>

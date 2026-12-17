@@ -75,7 +75,7 @@ describe('formatação da ficha', () => {
   /**
    * O identificador sai do conteúdo, não do relógio: dois artefatos iguais
    * precisam ter o mesmo código, e um valor que muda a cada segundo não seria
-   * reproduzível — nem deixaria de vazar quando o QR foi gerado.
+   * reproduzível, nem deixaria de vazar quando o QR foi gerado.
    */
   it('identificador é determinístico e sensível ao conteúdo', () => {
     const a = fmt.identificador('https://exemplo.com', 5, 'H');

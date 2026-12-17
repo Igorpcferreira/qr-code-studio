@@ -7,8 +7,8 @@ import { SeletorTema } from '@/components/SeletorTema';
  * Cabeçalho compartilhado por todas as rotas.
  *
  * Extraído pelo mesmo motivo do rodapé: a página-tese tem layout próprio e
- * copiava a marca à mão, então qualquer acréscimo no cabeçalho — o seletor de
- * tema, por exemplo — nasceria em uma rota só.
+ * copiava a marca à mão, então qualquer acréscimo no cabeçalho (o seletor de
+ * tema, por exemplo) nasceria em uma rota só.
  */
 export function Cabecalho() {
   return (

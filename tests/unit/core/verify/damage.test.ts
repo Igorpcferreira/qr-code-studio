@@ -97,7 +97,7 @@ describe('medirMargemDeDano', () => {
 
   /**
    * O ponto do teste de dano: transformar "seu codigo funciona" em "seu codigo
-   * aguenta X". Correcao mais alta tem que aguentar mais oclusao — se nao
+   * aguenta X". Correcao mais alta tem que aguentar mais oclusao: se nao
    * aguentasse, ou a medicao ou o gerador estariam errados.
    */
   it('correcao mais robusta tolera mais oclusao', () => {
@@ -150,7 +150,7 @@ describe('medirMargemDeDano', () => {
  *
  * O worker mede sobre o mesmo recorte que a verificacao usa. Sem isso, uma peca
  * com moldura teria o quadrado de oclusao centrado no papel em vez do codigo, e
- * a mesma matriz reportaria toleranciais diferentes so por trocar a moldura —
+ * a mesma matriz reportaria toleranciais diferentes so por trocar a moldura:
  * um numero que muda sem o codigo mudar nao informa nada.
  */
 describe('independencia da moldura', () => {
