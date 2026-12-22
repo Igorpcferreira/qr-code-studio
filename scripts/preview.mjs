@@ -1,9 +1,9 @@
 /**
- * Servidor estatico minimo para servir `out/` — o mesmo artefato que vai para a Vercel.
+ * Servidor estatico minimo para servir `out/`: o mesmo artefato que vai para a Vercel.
  *
  * Existe em vez de uma dependencia (`serve`, `http-server`) por dois motivos: aquele
  * pacote arrastava vulnerabilidades transitivas para um projeto que so precisa devolver
- * arquivos de uma pasta, e o E2E precisa exercitar exatamente o export estatico —
+ * arquivos de uma pasta, e o E2E precisa exercitar exatamente o export estatico:
  * nao o servidor de desenvolvimento.
  */
 import { createServer } from 'node:http';
@@ -67,7 +67,7 @@ const server = createServer(async (req, res) => {
    *
    * Nao e otimizacao deste servidor: e fidelidade. A hospedagem estatica serve
    * tudo comprimido, e medir desempenho contra um servidor que nao comprime
-   * produz um numero que nao descreve producao nem o desenvolvimento — so o
+   * produz um numero que nao descreve producao nem o desenvolvimento: so o
    * servidor de teste.
    */
   const comprimivel = /^(text\/|application\/(json|xml|manifest\+json)|image\/svg)/.test(tipo);

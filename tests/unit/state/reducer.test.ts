@@ -42,7 +42,7 @@ describe('reducer', () => {
 
   /**
    * Logo central só é viável em H. Baixar o nível com um logo aplicado
-   * produziria um código que não lê — melhor perder o logo explicitamente do
+   * produziria um código que não lê: melhor perder o logo explicitamente do
    * que exportar um arquivo quebrado.
    */
   it('descarta o logo ao sair do nível H', () => {
@@ -152,7 +152,7 @@ describe('derivar', () => {
   });
 
   /**
-   * O payload sai do formulário do tipo corrente — nenhum outro consumidor da
+   * O payload sai do formulário do tipo corrente: nenhum outro consumidor da
    * cadeia derivada sabe que existem nove tipos.
    */
   it('codifica o formulário do tipo escolhido', () => {

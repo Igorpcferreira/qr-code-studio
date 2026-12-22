@@ -7,7 +7,7 @@ import type { Bitmap } from '../render/raster';
  * Isolado atras de uma interface por um motivo concreto: `jsqr` esta parado na
  * 1.4.0 ha anos. Se um dia precisar sair, trocar por `zxing-wasm` e reescrever
  * este arquivo, nada mais. Na investigacao os dois concordaram em 24 de 24
- * casos, e o WASM custava 440 KB gzip contra 56 KB — por isso o JS puro venceu.
+ * casos, e o WASM custava 440 KB gzip contra 56 KB: por isso o JS puro venceu.
  *
  * JS puro tambem e o que permite a suite de ida e volta rodar no Node, e esse
  * teste e o argumento central do produto.

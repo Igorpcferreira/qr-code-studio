@@ -6,7 +6,7 @@ import type { Formularios, ResultadoConteudo, TipoConteudo } from './tipos';
 /**
  * Porta única entre formulário e payload.
  *
- * Todo o resto do sistema — matriz, cena, renderers, verificação — continua
+ * Todo o resto do sistema (matriz, cena, renderers, verificação) continua
  * vendo apenas uma string. Os nove tipos existem só aqui; nenhum deles vaza
  * para dentro de `/core/qr` ou `/core/render`, e é por isso que acrescentar o
  * décimo não toca em nada além deste diretório e do painel que o desenha.
@@ -25,7 +25,7 @@ export function montarConteudo(tipo: TipoConteudo, formularios: Formularios): Re
         payload: resultado.url,
         problema: null,
         observacao: resultado.completou
-          ? 'Completamos com https:// — o endereço codificado é o completo.'
+          ? 'Completamos com https://: o endereço codificado é o completo.'
           : null,
       };
     }

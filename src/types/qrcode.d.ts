@@ -6,7 +6,7 @@
  * impede de errar:
  *
  *   - `errorCorrectionLevel` volta como `{ bit: number }`, nao como a letra.
- *   - `modules.get()` recebe (linha, coluna) — nessa ordem — e devolve number.
+ *   - `modules.get()` recebe (linha, coluna), nessa ordem, e devolve number.
  *
  * Somente a superficie que este projeto usa esta declarada. Se algo mais for
  * necessario, acrescente aqui em vez de recorrer a `any`.
@@ -30,7 +30,7 @@ declare module 'qrcode' {
    * Um trecho do conteudo num unico modo de codificacao.
    *
    * A biblioteca quebra o texto em segmentos e escolhe o modo mais denso para
-   * cada um — por isso um payload pode ocupar menos bits do que teria em modo
+   * cada um: por isso um payload pode ocupar menos bits do que teria em modo
    * Byte puro. `getBitsLength()` conta so os dados: o indicador de modo e o de
    * contagem de caracteres ficam de fora e sao somados por quem monta a ficha.
    */

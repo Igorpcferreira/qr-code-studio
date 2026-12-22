@@ -14,7 +14,7 @@ function cena(conteudo = 'https://arquivo.gov.br/registro/8841'): Scene {
 }
 
 /**
- * Duble de Worker que responde de verdade — roda a mesma verificacao, apenas
+ * Duble de Worker que responde de verdade: roda a mesma verificacao, apenas
  * na thread do teste. Assim o teste exercita o protocolo completo, incluindo a
  * serializacao e a reidratacao do artefato.
  */

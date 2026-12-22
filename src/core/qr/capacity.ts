@@ -6,7 +6,7 @@ import { NIVEIS_CORRECAO, VERSAO_MAXIMA, VERSAO_MINIMA } from './types';
  * Tabela do ISO/IEC 18004. Indice 0 = versao 1.
  *
  * Por que uma copia em vez de perguntar a biblioteca: a tabela do `qrcode` so
- * existe em `lib/core/version.js`, que e API privada — nao aparece no ponto de
+ * existe em `lib/core/version.js`, que e API privada: nao aparece no ponto de
  * entrada do pacote e pode sumir num upgrade sem aviso. A ficha tecnica e o
  * componente-assinatura do produto e nao pode depender de acesso a interno.
  *
@@ -38,7 +38,7 @@ const CAPACIDADE_BYTES: Readonly<Record<ErrorCorrection, readonly number[]>> = {
 };
 
 /**
- * Codewords de dados por versao e nivel — o tamanho do contentor, em bytes.
+ * Codewords de dados por versao e nivel: o tamanho do contentor, em bytes.
  *
  * Diferente de `CAPACIDADE_BYTES`, que e quanto **texto em modo Byte** cabe.
  * A distincao existe porque o codificador nao usa um modo so: ele quebra o
@@ -49,7 +49,7 @@ const CAPACIDADE_BYTES: Readonly<Record<ErrorCorrection, readonly number[]>> = {
  *
  * Por isso a ficha tecnica compara **bits ocupados contra bits disponiveis**, e
  * nao caracteres contra capacidade em modo Byte: sao unidades diferentes, e a
- * comparacao entre elas produz "132 / 98 bytes" — exatamente o tipo de numero
+ * comparacao entre elas produz "132 / 98 bytes": exatamente o tipo de numero
  * impossivel que este projeto corrige no material de origem.
  *
  * Mesma politica de guarda da tabela acima: copia propria, com cross-check das
@@ -122,7 +122,7 @@ export function versaoMinimaPara(bytes: number, nivel: ErrorCorrection): number 
 /**
  * Nivel mais robusto que ainda comporta `bytes`, ou null se nenhum comporta.
  *
- * Usado para sugerir uma saida quando o conteudo nao cabe no nivel escolhido —
+ * Usado para sugerir uma saida quando o conteudo nao cabe no nivel escolhido:
  * dizer "nao cabe" sem dizer "cabe em Q" seria deixar o usuario no escuro.
  */
 export function melhorNivelPara(bytes: number): ErrorCorrection | null {

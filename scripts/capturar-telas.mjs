@@ -6,7 +6,7 @@
  * que vai para producao, com as fontes auto-hospedadas ja aplicadas.
  *
  * O conteudo e preenchido pela propria interface e a captura so acontece depois
- * de "Leitura confirmada" aparecer — assim a tela do README mostra o produto no
+ * de "Leitura confirmada" aparecer: assim a tela do README mostra o produto no
  * estado que o diferencia, com a verificacao de leitura concluida.
  *
  * As telas de celular saem emolduradas num aparelho desenhado em HTML, com a
@@ -66,7 +66,7 @@ async function capturar(navegador, tema) {
 const APARELHO = devices['iPhone 14 Pro Max'];
 
 /**
- * Tela do aparelho em CSS px — 430 x 932, que nao e o viewport do descritor.
+ * Tela do aparelho em CSS px: 430 x 932, que nao e o viewport do descritor.
  *
  * O `devices` do Playwright ja desconta o cromo do navegador (da 430 x 739), e
  * essa e a area util da pagina, nao a tela. Aqui a moldura desenha a tela
@@ -86,7 +86,7 @@ const VIEWPORT = { width: ECRA.largura, height: ECRA.altura - BARRA - NAVEGADOR 
  * Endereco mostrado na barra do navegador.
  *
  * A captura roda contra o export local, mas o que a imagem afirma e onde o
- * site esta publicado — dai ler a mesma variavel que o `sitemap` e as canonicas
+ * site esta publicado: dai ler a mesma variavel que o `sitemap` e as canonicas
  * usam, em vez de fixar um host aqui.
  */
 const HOST_PUBLICO = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://qr-code-studio-free.vercel.app').replace(
@@ -120,7 +120,7 @@ const CROMO = {
  * por cima: sobrepor esconderia justamente o inicio da pagina na captura que
  * existe para mostrar o inicio da pagina.
  *
- * O aparelho e fotografado a 1,5x sobre uma captura de 3x — a tela e reduzida,
+ * O aparelho e fotografado a 1,5x sobre uma captura de 3x: a tela e reduzida,
  * nunca esticada, que e o lado certo de errar quando o alvo e um PNG.
  */
 async function emoldurar(navegador, captura, cores, destino) {

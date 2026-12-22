@@ -11,7 +11,7 @@ import type {
 /**
  * Os seis formatos padronizados que não são o Pix.
  *
- * Cada um é serialização de formulário para string — trabalho direto, sem risco
+ * Cada um é serialização de formulário para string: trabalho direto, sem risco
  * técnico. O que exige cuidado é escapar: um SSID com ponto e vírgula, um nome
  * de contato com vírgula ou uma senha com dois-pontos quebram o payload de
  * formas que só aparecem no aparelho de quem escaneia, nunca na tela de quem
@@ -25,7 +25,7 @@ const vazio = { payload: '', observacao: null };
 // ---------------------------------------------------------------------------
 
 /**
- * Escape do formato `WIFI:` — os quatro caracteres reservados recebem barra
+ * Escape do formato `WIFI:`: os quatro caracteres reservados recebem barra
  * invertida.
  */
 function escaparWifi(valor: string): string {
@@ -62,7 +62,7 @@ export function montarWifi(dados: DadosWifi): ResultadoConteudo {
     problema: null,
     observacao: aberta
       ? 'Rede aberta: o código não carrega senha.'
-      : 'A senha fica legível para quem escanear — e para quem decodificar a imagem.',
+      : 'A senha fica legível para quem escanear, e para quem decodificar a imagem.',
   };
 }
 
@@ -138,8 +138,8 @@ export function montarSms(dados: DadosSms): ResultadoConteudo {
 
   /*
    * `SMSTO:` e não o `sms:` da RFC 5724. O esquema padrão existe, mas os dois
-   * sistemas operacionais discordam de como anexar a mensagem — `?body=` num,
-   * `&body=` no outro — enquanto `SMSTO:numero:mensagem` é entendido por
+   * sistemas operacionais discordam de como anexar a mensagem: `?body=` num,
+   * `&body=` no outro: enquanto `SMSTO:numero:mensagem` é entendido por
    * praticamente todo leitor de QR em circulação. Aqui compatibilidade de campo
    * vale mais que a letra da especificação.
    */
@@ -202,7 +202,7 @@ export function montarVcard(dados: DadosVcard): ResultadoConteudo {
   /*
    * vCard 3.0 e não 4.0. A 4.0 é mais nova e mais limpa, mas o aplicativo de
    * contatos de um dos dois sistemas móveis ainda importa 3.0 de forma
-   * consistente e 4.0 não — e este arquivo existe para ser importado, não para
+   * consistente e 4.0 não, e este arquivo existe para ser importado, não para
    * estar em dia com a especificação.
    */
   const linhas: string[] = ['BEGIN:VCARD', 'VERSION:3.0'];
@@ -226,7 +226,7 @@ export function montarVcard(dados: DadosVcard): ResultadoConteudo {
   const endereco = [dados.endereco, dados.cidade, dados.estado, dados.cep, dados.pais].map((p) => p.trim());
   /*
    * O país vem preenchido com "Brasil" desde o início do formulário, então ele
-   * não conta como sinal de endereço — senão todo contato sairia com um `ADR`
+   * não conta como sinal de endereço: senão todo contato sairia com um `ADR`
    * de campos vazios e um país solto.
    */
   if (endereco.slice(0, 4).some((p) => p.length > 0)) {

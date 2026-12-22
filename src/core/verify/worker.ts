@@ -13,7 +13,7 @@ import { recortarParaLeitura, verificarLeitura } from './verify';
  *
  * Fica fora da thread principal porque a verificacao dispara a cada mudanca de
  * configuracao e, no pior caso, encadeia varias decodificacoes: a basica, ate
- * tres experimentos de diagnostico e — quando pedido — dezenas de passos de
+ * tres experimentos de diagnostico e, quando pedido, dezenas de passos de
  * dano simulado. Na thread principal isso travaria a digitacao.
  *
  * De proposito, o worker nao sabe nada sobre a interface. Ele recebe uma cena

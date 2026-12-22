@@ -1,14 +1,14 @@
 """
 Gera `src/core/render/pdf-fontes.ts` com as fontes da marca subsetadas.
 
-Por que embutir em vez de servir de `public/`: um `fetch` — ainda que da
-propria origem — abre um caminho de rede num produto cuja tese e que nada sai do
+Por que embutir em vez de servir de `public/`: um `fetch`, ainda que da
+propria origem, abre um caminho de rede num produto cuja tese e que nada sai do
 navegador. Embutido, a promessa vale sem asterisco, e o custo cai no chunk que
 so e baixado quando o usuario clica em exportar PDF.
 
 Por que subsetar: as fontes completas somam 441 KB. O intervalo abaixo cobre
-Latin-1 e Latin Extended-A — todo o portugues, mais as linguas da Europa
-Ocidental — e derruba isso em uma ordem de grandeza.
+Latin-1 e Latin Extended-A (todo o portugues, mais as linguas da Europa
+Ocidental) e derruba isso em uma ordem de grandeza.
 
 O Archivo do Google Fonts e variavel; nao existe mais TTF estatico no
 repositorio oficial. Por isso ele e instanciado antes de subsetar, no peso 800 e
@@ -80,7 +80,7 @@ def subsetar(entrada: pathlib.Path) -> bytes:
 def main() -> None:
     partes = [
         "/*",
-        " * GERADO POR scripts/subset-fontes.py — NAO EDITE A MAO.",
+        " * GERADO POR scripts/subset-fontes.py: NAO EDITE A MAO.",
         " *",
         " * Fontes da marca subsetadas para Latin-1 e Latin Extended-A, em base64.",
         " * Embutidas em vez de servidas de /public para que a exportacao em PDF nao",

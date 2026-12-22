@@ -119,7 +119,7 @@ export function analisarCsv(bruto: string, delimitador?: Delimitador): Csv {
 // ---------------------------------------------------------------------------
 
 export interface LinhaLote {
-  /** Número da linha na planilha, contando o cabeçalho — é o que o usuário vê. */
+  /** Número da linha na planilha, contando o cabeçalho: é o que o usuário vê. */
   readonly linha: number;
   readonly conteudo: string;
   /** Nome do arquivo pedido pela planilha, sem extensão. */

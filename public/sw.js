@@ -6,7 +6,7 @@
  * desproporcionais a isso.
  *
  * Depois da primeira visita o gerador funciona sem rede. Isso não é otimização
- * de carregamento — é a tese do produto virando comportamento verificável: se
+ * de carregamento: é a tese do produto virando comportamento verificável: se
  * "não depende deste site" é verdade para o arquivo exportado, precisa ser
  * verdade também para a ferramenta que o gerou.
  *

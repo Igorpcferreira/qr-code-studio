@@ -37,7 +37,7 @@ function bitmapSolido(lado: number, cor: [number, number, number]): Bitmap {
  *
  * Relativo a matriz, nao ao lado total: a quiet zone acrescenta 8 modulos que
  * nao carregam dado, e media-la junto daria um logo maior do que o que foi
- * testado na investigacao — foi exatamente o erro que este teste pegou.
+ * testado na investigacao: foi exatamente o erro que este teste pegou.
  */
 function cenaComLogo(a: QrArtifact, fracaoDeArea: number): Scene {
   const base = construirCenaBasica(a, LADO_MM);
@@ -122,7 +122,7 @@ describe('logo central', () => {
     }
 
     expect(resultados['H-0.16'], 'H com 16% deve ler').toBe(true);
-    expect(resultados['H-0.25'], 'H com 25% nao le — o "25%" do mercado e falso').toBe(false);
+    expect(resultados['H-0.25'], 'H com 25% nao le: o "25%" do mercado e falso').toBe(false);
     expect(resultados['L-0.16']).toBe(false);
     expect(resultados['M-0.16']).toBe(false);
     expect(resultados['Q-0.16']).toBe(false);
@@ -173,7 +173,7 @@ describe('diagnostico de cor', () => {
 
   /**
    * Polaridade invertida mantem a razao de contraste intacta, entao nenhum
-   * experimento de cor a distinguiria — por isso ela e diagnosticada antes de
+   * experimento de cor a distinguiria: por isso ela e diagnosticada antes de
    * tudo, e o decodificador roda com `dontInvert` para que o caso chegue aqui.
    */
   it('reconhece polaridade invertida mesmo com contraste otimo', () => {

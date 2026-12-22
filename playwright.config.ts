@@ -22,7 +22,7 @@ export default defineConfig({
 
   /**
    * O E2E roda contra o export estatico, nao contra `next dev`. Os testes que
-   * mais importam — zero requisicao de rede e `border-radius: 0` — precisam
+   * mais importam: zero requisicao de rede e `border-radius: 0`, precisam
    * exercitar o artefato que vai de fato para producao.
    */
   webServer: {

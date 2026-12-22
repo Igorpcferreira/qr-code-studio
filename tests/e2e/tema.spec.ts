@@ -6,7 +6,7 @@ import { expect, test } from '@playwright/test';
  *
  * O CSS já resolvia claro e escuro por `light-dark()`; o que faltava era poder
  * escolher. Estes testes cobram as três coisas que podem quebrar: a escolha
- * valer, a escolha sobreviver ao recarregamento, e — a mais importante — o
+ * valer, a escolha sobreviver ao recarregamento, e, a mais importante, o
  * código **não** inverter junto com a interface.
  */
 

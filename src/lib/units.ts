@@ -40,7 +40,7 @@ export function arredondarPx(px: number): number {
 /**
  * Ajusta o lado para que cada modulo caia num numero inteiro de pixels.
  *
- * Sem isto, o modulo cai em fracao de pixel e o PNG sai com costuras — linhas
+ * Sem isto, o modulo cai em fracao de pixel e o PNG sai com costuras: linhas
  * claras entre modulos que confundem scanner. Devolve o lado utilizavel mais
  * proximo, sempre menor ou igual ao pedido.
  */

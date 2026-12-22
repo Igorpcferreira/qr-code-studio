@@ -11,7 +11,7 @@ import { ControleSegmentado } from '@/components/ui/ControleSegmentado';
  * `useSyncExternalStore` e não `useState` + efeito: o tema já está aplicado no
  * DOM pelo script inline antes da hidratação, então o componente precisa ler o
  * estado de fora do React, não montar um segundo. É também o que evita o
- * `setState` dentro de efeito — que o ESLint do React 19 reprova — e o que faz
+ * `setState` dentro de efeito, que o ESLint do React 19 reprova, e o que faz
  * a marcação do servidor bater com a do cliente na primeira pintura.
  *
  * O instantâneo do servidor é `sistema` porque é o que a página pré-renderizada
@@ -30,6 +30,7 @@ export function SeletorTema({ className }: { className?: string }) {
   return (
     <ControleSegmentado
       legenda="Tema"
+      compacto
       opcoes={OPCOES}
       valor={tema}
       onChange={definirTema}

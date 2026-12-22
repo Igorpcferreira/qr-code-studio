@@ -3,7 +3,7 @@ import { SELO_PERMANENCIA } from '@/lib/site';
 /**
  * Selo de permanência.
  *
- * O texto vem de `SELO_PERMANENCIA` e **nunca é reescrito** — determinação do
+ * O texto vem de `SELO_PERMANENCIA` e **nunca é reescrito**: determinação do
  * brand board, seção 09. Não existe prop de texto neste componente de
  * propósito: se o literal pudesse ser passado de fora, mais cedo ou mais tarde
  * alguém passaria outro.
@@ -21,9 +21,9 @@ export function SeloPermanencia({ tom = 'claro', className }: SeloPermanenciaPro
   const cor = tom === 'escuro' ? 'text-white' : 'text-accent-text';
 
   return (
-    <div className={`flex w-fit items-center gap-3 border border-ultramarine px-4 py-2 ${className ?? ''}`}>
+    <div className={`flex w-fit items-center gap-2.5 ${className ?? ''}`}>
       <span className="size-2 shrink-0 bg-ultramarine" aria-hidden="true" />
-      <span className={`type-mono ${cor}`}>{SELO_PERMANENCIA}</span>
+      <span className={`type-small font-medium ${cor}`}>{SELO_PERMANENCIA}</span>
     </div>
   );
 }

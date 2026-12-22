@@ -3,7 +3,7 @@
  *
  * O problema que este arquivo resolve: são cinco formas por quatro saídas (SVG,
  * Canvas, PDF e o rasterizador puro da verificação). Vinte implementações que
- * precisariam concordar pixel a pixel — e a que discordasse seria justamente a
+ * precisariam concordar pixel a pixel, e a que discordasse seria justamente a
  * da verificação, que é quem diz ao usuário se o código lê.
  *
  * A saída é uma lista de **primitivas em unidades de módulo**, com a quiet zone
@@ -20,7 +20,7 @@
  * REGRA QUE NENHUMA FORMA PODE QUEBRAR: o centro de um módulo escuro fica
  * escuro e o centro de um módulo claro fica claro. É onde o decodificador
  * amostra. As formas encolhem e arredondam a tinta dentro da célula, nunca
- * deslocam o centro — e `formas.test.ts` verifica isso módulo a módulo.
+ * deslocam o centro, e `formas.test.ts` verifica isso módulo a módulo.
  */
 
 export type FormaModulo = 'quadrado' | 'arredondado' | 'ponto' | 'losango' | 'circuito';
@@ -118,7 +118,7 @@ const MEIA_DIAGONAL = 0.54;
  * Circuito. Os números saíram de medir a leitura, não de gosto: com trilha
  * abaixo de 0,5 módulo o jsQR começa a errar em versões altas, porque a média
  * local do binarizador escorrega para o claro. 0,56 passou em v1 a v40 nos
- * quatro níveis de correção — e é a menor largura testada que passou.
+ * quatro níveis de correção, e é a menor largura testada que passou.
  */
 const TRILHA = 0.56;
 const PAD_TERMINAL = 0.86;
@@ -131,7 +131,7 @@ const RAIO_COTOVELO = 0.32;
  * Raios das três peças do marcador: anel externo, vazado interno e miolo.
  *
  * O teto não é estético. Um canto de raio r deixa de cobrir o centro do módulo
- * de canto quando (r − 0,5)·√2 > r — acima de 1,707 módulo — e um centro de
+ * de canto quando (r − 0,5)·√2 > r (acima de 1,707 módulo) e um centro de
  * módulo que troca de cor é um bit trocado. Exigindo que o arco cubra o centro
  * com 0,15 módulo de folga em cada eixo, o teto cai para 1,19; daí o 1,05
  * daqui. `formas.test.ts` cobra a folga módulo a módulo, em todas as formas.
@@ -250,7 +250,7 @@ function primitivasDoModulo(forma: FormaModulo, x: number, y: number, v: Vizinha
  * chuvisco de bolinhas: módulos em fila viram trilha contínua, a ponta da fila
  * ganha pad retangular de solda, o cotovelo é arredondado, o cruzamento vira
  * nó e o módulo isolado vira via. As trilhas saem só para leste e para o sul
- * porque o vizinho do outro lado desenha a metade dele — cada trilha é escrita
+ * porque o vizinho do outro lado desenha a metade dele: cada trilha é escrita
  * uma vez.
  */
 function primitivasDeCircuito(x: number, y: number, v: Vizinhanca): Primitiva[] {
@@ -303,7 +303,7 @@ export function primitivasDoCodigo(
   const { size, quietZone: q } = matriz;
   const marcadores = (opcoes.marcadores ?? true) && size >= 21;
 
-  /** Módulo escuro que a varredura comum desenha — o marcador é peça à parte. */
+  /** Módulo escuro que a varredura comum desenha: o marcador é peça à parte. */
   const solto = (x: number, y: number): boolean => {
     if (x < 0 || y < 0 || x >= size || y >= size) return false;
     if (!matriz.isDark(x, y)) return false;
@@ -432,7 +432,7 @@ function caminhoDaPrimitiva(p: Primitiva): string {
 /**
  * Caminho SVG de todas as primitivas de uma tinta.
  *
- * Só curvas cúbicas e retas — nada de `A`. O arco elíptico é onde os
+ * Só curvas cúbicas e retas: nada de `A`. O arco elíptico é onde os
  * interpretadores divergem, e este mesmo caminho é entregue ao `drawSvgPath` do
  * pdf-lib e ao `Path2D` do navegador.
  */
@@ -453,7 +453,7 @@ export interface Camada {
  *
  * Agrupar por tinta seria mais curto e estaria errado: o miolo do marcador é
  * pintado depois do vazado claro, e uma ordenação por cor devolveria o anel
- * cheio por cima do vazado — os três marcadores viriam sólidos e o código não
+ * cheio por cima do vazado: os três marcadores viriam sólidos e o código não
  * seria localizado por scanner nenhum.
  */
 export function camadasDasPrimitivas(primitivas: readonly Primitiva[]): Camada[] {

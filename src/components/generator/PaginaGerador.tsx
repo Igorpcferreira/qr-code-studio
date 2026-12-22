@@ -5,8 +5,8 @@ import { Gerador } from './Gerador';
 /**
  * Casca compartilhada pela home e pelas landings por tipo de conteúdo.
  *
- * As landings existem por busca orgânica — quem procura "gerador de qr code de
- * url" precisa cair numa página que fala disso — mas todas entregam o mesmo
+ * As landings existem por busca orgânica, quem procura "gerador de qr code de
+ * url" precisa cair numa página que fala disso, mas todas entregam o mesmo
  * gerador. Duplicar a interface por rota só criaria versões que divergem.
  */
 
@@ -28,11 +28,19 @@ export function PaginaGerador({ titulo, subtitulo }: PaginaGeradorProps) {
 
       <Cabecalho />
 
-      <main id="gerador" className="mx-auto max-w-[1200px] px-8 py-14">
-        <h1 className="type-display mb-4 max-w-[900px]">{titulo}</h1>
-        <p className="type-body text-fg-muted mb-12 max-w-[70ch]">{subtitulo}</p>
-
-        <Gerador />
+      <main id="gerador">
+        {/*
+         * A abertura entra como nó pronto: o título precisa ficar dentro da coluna
+         * de controles, mas continua saindo no HTML estático, escrito aqui.
+         */}
+        <Gerador
+          abertura={
+            <div className="flex flex-col gap-4">
+              <h1 className="type-display">{titulo}</h1>
+              <p className="type-body text-fg-muted max-w-[60ch] text-pretty">{subtitulo}</p>
+            </div>
+          }
+        />
       </main>
 
       <Rodape />

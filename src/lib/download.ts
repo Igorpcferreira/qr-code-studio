@@ -2,7 +2,7 @@
  * Download local.
  *
  * Blob e object URL: o arquivo é montado na memória do navegador e entregue
- * dali. Nenhum byte trafega — o teste E2E de rede zero cobre isso, e é a
+ * dali. Nenhum byte trafega: o teste E2E de rede zero cobre isso, e é a
  * promessa central do produto.
  */
 

@@ -17,7 +17,7 @@ import type { FormaModulo } from '../render/formas';
 /**
  * Cor com as duas representacoes que o projeto precisa.
  *
- * SVG e PNG usam `rgb`. O PDF usa `cmyk` quando o usuario pede preto 100% K —
+ * SVG e PNG usam `rgb`. O PDF usa `cmyk` quando o usuario pede preto 100% K:
  * grafica e serigrafia rejeitam preto rico. Carregar as duas juntas e o que
  * permite a opcao existir sem duplicar nenhuma moldura.
  */
@@ -46,9 +46,9 @@ export interface RectNode {
  * No plano este no era `{ kind: 'path', d }`, com o caminho ja resolvido. Virou
  * um no dedicado por um motivo pratico: com o caminho pronto, o rasterizador
  * precisaria de um interpretador de SVG path completo para poder verificar a
- * leitura. Guardando o artefato, cada renderer resolve do jeito que lhe convem
- * — SVG emite um `<path>` unico, o rasterizador percorre modulos, o PDF desenha
- * retangulos — e nenhum deles precisa entender a sintaxe do outro.
+ * leitura. Guardando o artefato, cada renderer resolve do jeito que lhe convem:
+ * SVG emite um `<path>` unico, o rasterizador percorre modulos, o PDF desenha
+ * retangulos, e nenhum deles precisa entender a sintaxe do outro.
  */
 export interface QrNode {
   readonly kind: 'qr';
@@ -60,7 +60,7 @@ export interface QrNode {
   readonly dark: Paint;
   readonly light: Paint;
   /**
-   * Forma dos modulos. Ausente e `'quadrado'` sao a mesma coisa — a forma do
+   * Forma dos modulos. Ausente e `'quadrado'` sao a mesma coisa: a forma do
    * padrao ISO continua sendo o default de quem nao pediu nada.
    */
   readonly forma?: FormaModulo;
@@ -91,7 +91,7 @@ export interface TextNode {
   readonly rotate?: 0 | -90;
 }
 
-/** Logo central. `href` e sempre `data:` — nada externo entra no arquivo. */
+/** Logo central. `href` e sempre `data:`: nada externo entra no arquivo. */
 export interface ImageNode {
   readonly kind: 'image';
   readonly x: number;

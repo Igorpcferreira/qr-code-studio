@@ -20,8 +20,12 @@ import { ajustarParaModuloInteiro, arredondarPx } from '@/lib/units';
  *
  * A regra que o brief pediu e que quase ninguém aplicaria: **se a verificação
  * de leitura falhar, o download é bloqueado**. Entregar um arquivo que não lê
- * seria pior do que não entregar nada — o usuário só descobriria depois de
+ * seria pior do que não entregar nada: o usuário só descobriria depois de
  * mandar imprimir mil etiquetas.
+ *
+ * São duas peças com um estado só: os botões ficam no palco, ao lado do código
+ * que vão baixar, e as opções de folha ficam com os outros ajustes. O estado das
+ * opções mora em `useOpcoesPdf`, no componente que desenha as duas.
  */
 
 const PAPEIS_UI = [
@@ -31,28 +35,45 @@ const PAPEIS_UI = [
   { id: 'Etiqueta50', rotulo: 'Etiqueta 50' },
 ] as const;
 
-export interface PainelExportacaoProps {
+export interface OpcoesPdf {
+  readonly papel: Papel;
+  readonly marcasDeCorte: boolean;
+  readonly sangria: boolean;
+  readonly pretoK: boolean;
+}
+
+const OPCOES_INICIAIS: OpcoesPdf = {
+  papel: 'ajustado',
+  marcasDeCorte: false,
+  sangria: false,
+  pretoK: false,
+};
+
+export function useOpcoesPdf() {
+  const [opcoes, setOpcoes] = useState(OPCOES_INICIAIS);
+  const mudar = (patch: Partial<OpcoesPdf>): void => setOpcoes((atuais) => ({ ...atuais, ...patch }));
+  return { opcoes, mudar };
+}
+
+export interface AcoesExportacaoProps {
   cena: Scene;
   ladoPx: number;
   modulosComQuietZone: number;
   payload: string;
   veredicto: Veredicto | null;
+  opcoes: OpcoesPdf;
 }
 
-export function PainelExportacao({
+export function AcoesExportacao({
   cena,
   ladoPx,
   modulosComQuietZone,
   payload,
   veredicto,
-}: PainelExportacaoProps) {
+  opcoes,
+}: AcoesExportacaoProps) {
   const [ocupado, setOcupado] = useState<'png' | 'pdf' | null>(null);
   const [erro, setErro] = useState<string | null>(null);
-
-  const [papel, setPapel] = useState<Papel>('ajustado');
-  const [marcasDeCorte, setMarcasDeCorte] = useState(false);
-  const [sangria, setSangria] = useState(false);
-  const [pretoK, setPretoK] = useState(false);
 
   const bloqueado = veredicto !== null && !veredicto.ok;
 
@@ -71,7 +92,7 @@ export function PainelExportacao({
     setErro(null);
     try {
       const { renderizarPdf } = await import('@/core/render/pdf');
-      const bytes = await renderizarPdf(cena, { papel, marcasDeCorte, sangria, pretoK });
+      const bytes = await renderizarPdf(cena, opcoes);
       baixarBytes(bytes, fmt.nomeDeArquivo(payload, 'pdf'), 'application/pdf');
     } catch (causa) {
       setErro(causa instanceof Error ? causa.message : 'Falha ao gerar o PDF.');
@@ -87,7 +108,7 @@ export function PainelExportacao({
       /*
        * O lado é ajustado para caber um número inteiro de pixels por módulo.
        * Medido no incremento 3: um código decodifica a 1 px por módulo e falha
-       * a 1,5 — fração distorce a borda e produz costura.
+       * a 1,5: fração distorce a borda e produz costura.
        */
       const lado = ajustarParaModuloInteiro(arredondarPx(ladoPx), modulosComQuietZone);
 
@@ -111,61 +132,80 @@ export function PainelExportacao({
     <div className="flex flex-col gap-4">
       {bloqueado ? (
         <Aviso tom="erro" titulo="Exportação bloqueada">
-          O código gerado não passou na verificação de leitura. Ajuste a configuração antes de baixar — um
+          O código gerado não passou na verificação de leitura. Ajuste a configuração antes de baixar: um
           arquivo que não lê custa mais caro depois de impresso.
         </Aviso>
       ) : null}
 
-      <div className="flex flex-wrap items-center gap-3">
-        <Botao tipo="primario" disabled={bloqueado} onClick={exportarSvg}>
+      <div className="grid grid-cols-2 gap-2.5">
+        <Botao tipo="palco" className="col-span-2" disabled={bloqueado} onClick={exportarSvg}>
           <Icone nome="baixar" size={18} />
           Baixar SVG
         </Botao>
 
-        <Botao tipo="secundario" disabled={bloqueado || ocupado !== null} onClick={() => void exportarPdf()}>
+        <Botao
+          tipo="palco-contorno"
+          disabled={bloqueado || ocupado !== null}
+          onClick={() => void exportarPdf()}
+        >
           <Icone nome="vetor" size={18} />
           {ocupado === 'pdf' ? 'Gerando…' : 'Baixar PDF'}
         </Botao>
 
-        <Botao tipo="secundario" disabled={bloqueado || ocupado !== null} onClick={() => void exportarPng()}>
+        <Botao
+          tipo="palco-contorno"
+          disabled={bloqueado || ocupado !== null}
+          onClick={() => void exportarPng()}
+        >
           <Icone nome="imprimir" size={18} />
           {ocupado === 'png' ? 'Gerando…' : 'Baixar PNG'}
         </Botao>
       </div>
 
+      {erro === null ? null : <Aviso tom="erro">{erro}</Aviso>}
+    </div>
+  );
+}
+
+export interface PainelOpcoesPdfProps {
+  opcoes: OpcoesPdf;
+  onMudar: (patch: Partial<OpcoesPdf>) => void;
+}
+
+export function PainelOpcoesPdf({ opcoes, onMudar }: PainelOpcoesPdfProps) {
+  return (
+    <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-2.5">
         <span className="type-caption">Papel do PDF</span>
         <div className="flex flex-wrap gap-2.5">
           {PAPEIS_UI.map((p) => (
-            <Chip key={p.id} ativo={p.id === papel} onClick={() => setPapel(p.id)}>
+            <Chip key={p.id} ativo={p.id === opcoes.papel} onClick={() => onMudar({ papel: p.id })}>
               {p.rotulo}
             </Chip>
           ))}
         </div>
       </div>
 
-      <div className="border-hairline flex flex-col gap-px border">
+      <div className="border-hairline divide-hairline flex flex-col divide-y border">
         <Caixa
           rotulo="Marcas de corte"
           descricao="Filetes finos nos quatro cantos da folha."
-          marcada={marcasDeCorte}
-          onChange={setMarcasDeCorte}
+          marcada={opcoes.marcasDeCorte}
+          onChange={(marcasDeCorte) => onMudar({ marcasDeCorte })}
         />
         <Caixa
           rotulo="Sangria de 3 mm"
           descricao="Área de segurança para acabamento em guilhotina."
-          marcada={sangria}
-          onChange={setSangria}
+          marcada={opcoes.sangria}
+          onChange={(sangria) => onMudar({ sangria })}
         />
         <Caixa
           rotulo="Preto 100% K"
           descricao="Uma chapa em vez de quatro. Gráfica e serigrafia rejeitam preto rico."
-          marcada={pretoK}
-          onChange={setPretoK}
+          marcada={opcoes.pretoK}
+          onChange={(pretoK) => onMudar({ pretoK })}
         />
       </div>
-
-      {erro === null ? null : <Aviso tom="erro">{erro}</Aviso>}
 
       <p className="type-small text-fg-muted">
         SVG e PDF são vetoriais: escalam de cartão de visita a fachada sem perder um módulo. O PNG sai com um

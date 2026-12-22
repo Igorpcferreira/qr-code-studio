@@ -1,5 +1,5 @@
 /*
- * GERADO POR scripts/subset-fontes.py — NAO EDITE A MAO.
+ * GERADO POR scripts/subset-fontes.py: NAO EDITE A MAO.
  *
  * Fontes da marca subsetadas para Latin-1 e Latin Extended-A, em base64.
  * Embutidas em vez de servidas de /public para que a exportacao em PDF nao

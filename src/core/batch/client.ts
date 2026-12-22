@@ -7,7 +7,7 @@ import type { PedidoLote, RespostaLote } from './protocol';
  *
  * Mais simples que o de verificação: aqui não existe debounce nem
  * último-pedido-vence. O lote é uma operação explícita, disparada por clique,
- * e a interface bloqueia o botão enquanto ela roda — enfileirar dois lotes
+ * e a interface bloqueia o botão enquanto ela roda: enfileirar dois lotes
  * seria confundir o usuário, não servi-lo.
  *
  * O worker é criado no momento do pedido e encerrado no fim. Um worker parado

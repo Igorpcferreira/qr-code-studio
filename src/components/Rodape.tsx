@@ -4,9 +4,9 @@ import Link from 'next/link';
  * Rodapé compartilhado por todas as rotas.
  *
  * Existe como componente, e não copiado em cada página, por dois motivos que se
- * somam: as landings vivem de busca orgânica e precisam de caminho interno —
- * sem esta navegação cada rota seria uma ilha, alcançável só por quem já sabia
- * que ela existe — e a página-tese ficou sem rodapé nenhum justamente por ter
+ * somam: as landings vivem de busca orgânica e precisam de caminho interno
+ * (sem esta navegação cada rota seria uma ilha, alcançável só por quem já sabia
+ * que ela existe) e a página-tese ficou sem rodapé nenhum justamente por ter
  * layout próprio. Um teste E2E percorre as sete rotas cobrando a autoria.
  */
 
@@ -23,16 +23,20 @@ const ATALHOS = [
 
 export function Rodape() {
   return (
-    <footer className="border-hairline text-fg-muted mt-16 flex flex-col gap-5 border-t px-8 py-6">
-      <nav aria-label="Geradores por tipo" className="type-mono flex flex-wrap gap-x-6 gap-y-2">
+    <footer className="border-hairline text-fg-muted bg-surface-card flex flex-col gap-6 border-t px-5 py-10 sm:px-8">
+      <nav aria-label="Geradores por tipo" className="flex flex-wrap gap-x-7 gap-y-3">
         {ATALHOS.map((atalho) => (
-          <Link key={atalho.href} href={atalho.href} className="text-accent-link underline">
+          <Link
+            key={atalho.href}
+            href={atalho.href}
+            className="type-small text-fg hover:text-accent-link font-medium transition-colors"
+          >
             {atalho.rotulo}
           </Link>
         ))}
       </nav>
 
-      <div className="type-mono flex flex-wrap items-center justify-between gap-4">
+      <div className="type-small flex flex-wrap items-center justify-between gap-4">
         <span>Tudo acontece no seu navegador · nenhuma requisição carrega o que você digita</span>
 
         {/*

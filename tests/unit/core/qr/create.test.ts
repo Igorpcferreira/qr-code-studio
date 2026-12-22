@@ -39,7 +39,7 @@ describe('mapeamento do nivel de correcao', () => {
 describe('orientacao da matriz', () => {
   /**
    * O `get()` da biblioteca recebe (linha, coluna). Escrever `get(x, y)` produz
-   * a matriz transposta — um QR espelhado. O erro e traicoeiro porque a
+   * a matriz transposta: um QR espelhado. O erro e traicoeiro porque a
    * transposicao mantem os tres padroes de localizacao nos cantos certos, entao
    * o codigo continua "parecendo" um QR, e decodificadores tolerantes a espelho
    * (jsQR, ZXing) ainda o leem: so falha em parte dos leitores de celular.
@@ -67,7 +67,7 @@ describe('orientacao da matriz', () => {
     }
   });
 
-  it('a posicao transposta varia — o teste acima discrimina de verdade', () => {
+  it('a posicao transposta varia: o teste acima discrimina de verdade', () => {
     const valores = new Set<boolean>();
     for (const conteudo of amostras) {
       for (const nivel of NIVEIS_CORRECAO) {
@@ -94,7 +94,7 @@ describe('orientacao da matriz', () => {
     expect(olhoCheio(0, 0), 'superior esquerdo').toBe(true);
     expect(olhoCheio(a.size - 7, 0), 'superior direito').toBe(true);
     expect(olhoCheio(0, a.size - 7), 'inferior esquerdo').toBe(true);
-    // O canto inferior direito nao tem localizador — e o vazio que a marca usa.
+    // O canto inferior direito nao tem localizador, e o vazio que a marca usa.
     expect(olhoCheio(a.size - 7, a.size - 7)).toBe(false);
   });
 });
@@ -129,7 +129,7 @@ describe('metadados do artefato', () => {
    * `capacityBytes` e o teto em modo Byte e nao serve para medir quao cheio o
    * codigo esta: o codificador quebra o conteudo em segmentos e escolhe o modo
    * mais denso para cada um. Um Pix de 132 caracteres cabe numa versao cuja
-   * capacidade em modo Byte e 98 — e a ficha anunciava "132 / 98 bytes", que e
+   * capacidade em modo Byte e 98, e a ficha anunciava "132 / 98 bytes", que e
    * impossivel de ler e falso.
    */
   describe('ocupacao em bits', () => {
@@ -139,7 +139,7 @@ describe('metadados do artefato', () => {
       '1234567890'.repeat(8),
       'ABC 123 DEF 456 GHI',
       'ação, çedilha e acentuação',
-      // Pix real: digitos, maiusculas e minusculas misturados — os tres modos.
+      // Pix real: digitos, maiusculas e minusculas misturados, os tres modos.
       '00020126460014br.gov.bcb.pix011111144477735520400005303986540549.905802BR' +
         '5916Padaria Sao Joao6009Sao Paulo62140510PEDIDO77886304ABCD',
       'BEGIN:VCARD\r\nVERSION:3.0\r\nN:Ferreira;Igor;;;\r\nFN:Igor Ferreira\r\nEND:VCARD\r\n',

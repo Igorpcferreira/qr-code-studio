@@ -8,7 +8,7 @@ import { caminhoDosModulos } from './modules-path';
  *
  * Autocontido literalmente: nenhuma referencia externa, nenhum `<script>`,
  * nenhuma fonte remota. O arquivo que o usuario baixa nao faz uma requisicao
- * sequer quando aberto — coerente com a promessa de que nada sai do navegador.
+ * sequer quando aberto: coerente com a promessa de que nada sai do navegador.
  */
 
 export interface OpcoesSvg {
@@ -62,7 +62,7 @@ function renderQr(no: QrNode, p: number): string {
 
   /*
    * A placa clara vem antes do caminho porque a moldura pode assentar o codigo
-   * sobre fundo escuro. Sem ela a quiet zone deixaria de existir de fato — e
+   * sobre fundo escuro. Sem ela a quiet zone deixaria de existir de fato, e
    * quiet zone comida e causa comum de falha de leitura.
    */
   const placa =
@@ -75,7 +75,7 @@ function renderQr(no: QrNode, p: number): string {
 
   /*
    * Caminho unico enquanto der. Com modulo quadrado e marcador da mesma cor,
-   * o codigo inteiro sai como UM objeto no Illustrator — que e o argumento de
+   * o codigo inteiro sai como UM objeto no Illustrator, que e o argumento de
    * "editavel" do produto. So quando a forma tem curva ou o marcador tem cor
    * propria e que o desenho se divide em caminhos por tinta.
    */
@@ -107,7 +107,7 @@ function renderQr(no: QrNode, p: number): string {
  * ATENCAO para os incrementos 6 e 7: texto vai como `<text>`, com a familia
  * apenas referenciada. Um SVG aberto numa grafica que nao tenha Archivo
  * instalado substitui a fonte. Converter o texto em contornos exige um motor de
- * fonte — teremos `@pdf-lib/fontkit` carregado no caminho de PDF, e o mesmo
+ * fonte: teremos `@pdf-lib/fontkit` carregado no caminho de PDF, e o mesmo
  * modulo pode servir aqui. Decisao a tomar quando as molduras existirem.
  */
 function renderText(no: TextNode, p: number): string {

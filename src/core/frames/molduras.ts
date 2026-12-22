@@ -241,7 +241,7 @@ const fundoEscuro: DefinicaoMoldura = {
     /*
      * O fundo da peça é escuro, mas a placa do código continua clara e o
      * módulo continua escuro. Regra do board: no escuro inverte-se a interface,
-     * nunca o código — scanner recusa código invertido.
+     * nunca o código: scanner recusa código invertido.
      */
     return cena(o, largura, altura, CARBON, [
       { kind: 'rect', x: margem, y: margem, w: l + pad * 2, h: l + pad * 2 + rotulo, fill: BRANCO },

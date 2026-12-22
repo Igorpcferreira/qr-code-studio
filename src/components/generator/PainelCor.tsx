@@ -10,7 +10,7 @@ import { PALETAS } from '@/state/reducer';
 /**
  * Personalização de cor com indicador de contraste.
  *
- * O número exibido é a razão WCAG, que é um proxy — scanners usam diferença de
+ * O número exibido é a razão WCAG, que é um proxy: scanners usam diferença de
  * refletância (ISO/IEC 15415). O texto de apoio diz isso, e quem dá o veredito
  * final é a verificação de leitura, logo abaixo na tela.
  */
@@ -129,8 +129,8 @@ export function PainelCor({
 
       {/*
        * Cor dos marcadores por último e desligada por padrão: quem só quer um
-       * código azul troca uma cor, não duas. Ligada, ela ganha medição própria
-       * — marcador de baixo contraste derruba a leitura antes de qualquer
+       * código azul troca uma cor, não duas. Ligada, ela ganha medição própria:
+       * marcador de baixo contraste derruba a leitura antes de qualquer
        * módulo, porque é por ele que o detector acha o código.
        */}
       <div className="flex flex-col gap-2.5">
@@ -158,7 +158,7 @@ export function PainelCor({
               <p className={`type-small ${problemaOlhos ? 'text-warning' : 'text-fg-muted'}`}>
                 Contraste dos marcadores: {formatarRazao(contrasteOlhos.razao)}.{' '}
                 {contrasteOlhos.mensagem ??
-                  'Os três cantos são o que o scanner procura primeiro — este número precisa ser tão alto quanto o dos módulos.'}
+                  'Os três cantos são o que o scanner procura primeiro: este número precisa ser tão alto quanto o dos módulos.'}
               </p>
             )}
           </>

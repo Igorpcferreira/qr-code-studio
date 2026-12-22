@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 /**
  * Histórico local.
  *
- * A parte pura — identidade, rótulo e poda — está coberta nos unitários. O que
+ * A parte pura (identidade, rótulo e poda) está coberta nos unitários. O que
  * só o navegador prova é o resto: o IndexedDB abre no export estático, a
  * gravação acontece depois da verificação de leitura, a configuração volta
  * inteira ao restaurar e apagar apaga de verdade.
@@ -44,7 +44,7 @@ test.describe('histórico', () => {
     await expect(historico.getByText('Nenhum código guardado ainda')).toBeVisible();
   });
 
-  test('sobrevive a recarregar a página — é isso que o IndexedDB entrega', async ({ page }) => {
+  test('sobrevive a recarregar a página: é isso que o IndexedDB entrega', async ({ page }) => {
     await page.goto('/');
     await page.getByLabel('Endereço a codificar').fill(URL_A);
 

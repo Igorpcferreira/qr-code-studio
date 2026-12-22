@@ -14,7 +14,7 @@ export const RAZAO_DISTANCIA_LEITURA = 10;
 /** Abaixo disso o modulo comeca a falhar em impressao comum. */
 export const MODULO_MINIMO_MM = 0.4;
 
-/** Lado inclui a quiet zone — e o que de fato vai para o papel. */
+/** Lado inclui a quiet zone, e o que de fato vai para o papel. */
 export function distanciaMaximaMm(ladoMm: number): number {
   return ladoMm * RAZAO_DISTANCIA_LEITURA;
 }

@@ -12,7 +12,7 @@ export default function QrCodeWifi() {
   return (
     <PaginaGerador
       titulo="QR Code de Wi-Fi para a recepção, a mesa ou a vitrine"
-      subtitulo="Nome da rede e senha ficam codificados no próprio desenho. Quem escaneia entra na rede sem digitar nada — e o código continua valendo enquanto a senha valer."
+      subtitulo="Nome da rede e senha ficam codificados no próprio desenho. Quem escaneia entra na rede sem digitar nada, e o código continua valendo enquanto a senha valer."
     />
   );
 }

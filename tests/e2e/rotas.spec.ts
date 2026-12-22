@@ -85,7 +85,7 @@ test.describe('rotas e acabamento', () => {
   });
 
   /**
-   * O único link para fora do site, e ele fica no rodapé — nunca no gerador.
+   * O único link para fora do site, e ele fica no rodapé: nunca no gerador.
    * `noopener` fecha o acesso ao `window.opener` da aba nova.
    */
   test('o rodapé credita a autoria em toda rota', async ({ page }) => {

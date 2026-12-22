@@ -18,7 +18,7 @@ export function bytes(usados: number, teto: number): string {
   return `${numero(usados)} / ${numero(teto)} bytes`;
 }
 
-/** "41 × 41" — com o sinal de multiplicação, não a letra x. */
+/** "41 × 41", com o sinal de multiplicação, não a letra x. */
 export function modulos(lado: number): string {
   return `${lado} × ${lado}`;
 }

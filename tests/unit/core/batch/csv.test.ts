@@ -68,7 +68,7 @@ describe('colunas', () => {
   /**
    * Sem nome conhecido, a resposta é não. Chutar "parece texto, deve ser
    * cabeçalho" descartaria em silêncio a primeira URL de um arquivo sem
-   * cabeçalho — o erro mais caro possível, porque some um QR e ninguém nota.
+   * cabeçalho: o erro mais caro possível, porque some um QR e ninguém nota.
    */
   it('não chuta cabeçalho quando nenhum nome é reconhecido', () => {
     expect(temCabecalho(analisarCsv('https://a.com,Cartaz').linhas)).toBe(false);

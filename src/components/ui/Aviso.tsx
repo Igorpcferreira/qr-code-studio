@@ -29,7 +29,7 @@ export function Aviso({ tom, titulo, children, className }: AvisoProps) {
   return (
     <div
       role={tom === 'sucesso' ? 'status' : 'alert'}
-      className={`bg-surface-card flex items-start gap-3 border p-4 ${borda} ${className ?? ''}`}
+      className={`bg-surface-card text-fg flex items-start gap-3 border p-4 ${borda} ${className ?? ''}`}
     >
       <span className={`mt-1.5 size-2 shrink-0 ${ponto}`} aria-hidden="true" />
       <div className="flex flex-col gap-1">

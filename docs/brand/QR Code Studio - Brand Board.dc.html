@@ -279,7 +279,7 @@
     <div style="display:flex;align-items:baseline;gap:20px;border-bottom:1px solid #E1E3E9;padding-bottom:16px;margin-bottom:56px;">
       <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.18em;color:#2C36F0;">03</div>
       <div style="font-family:Archivo,sans-serif;font-weight:800;font-size:20px;letter-spacing:0.14em;text-transform:uppercase;">Tipografia</div>
-      <div style="font-family:'IBM Plex Sans',sans-serif;font-size:14px;color:#6E7280;margin-left:auto;">Archivo 700–900 · IBM Plex Sans 400/500/600 · IBM Plex Mono 400/500 com tabular nums</div>
+      <div style="font-family:'IBM Plex Sans',sans-serif;font-size:14px;color:#6E7280;margin-left:auto;">Archivo 700 a 900 · IBM Plex Sans 400/500/600 · IBM Plex Mono 400/500 com tabular nums</div>
     </div>
 
     <div style="display:grid;grid-template-columns:1fr 420px;gap:48px;align-items:start;">
@@ -1095,7 +1095,7 @@ class Component extends DCLogic {
       { key: "fichaNoPdf", nome: "Ficha técnica no rodapé", desc: "Versão, módulos, correção e URL impressos abaixo do código." }
     ].map((o) => ({
       nome: o.nome, desc: o.desc, box: caixa(this.state[o.key]),
-      estado: this.state[o.key] ? "ATIVO" : "—",
+      estado: this.state[o.key] ? "ATIVO" : "-",
       toggle: () => this.setState((s) => ({ [o.key]: !s[o.key] }))
     }));
 

@@ -48,7 +48,7 @@ function chunk(tipo: string, dados: Uint8Array): Uint8Array {
  * Envelope zlib com blocos não comprimidos.
  *
  * Reserva para o caso de `CompressionStream` não existir. Produz um PNG maior,
- * porém válido — melhor que recusar a exportação por falta de uma API.
+ * porém válido: melhor que recusar a exportação por falta de uma API.
  */
 function zlibArmazenado(dados: Uint8Array): Uint8Array {
   const partes: Uint8Array[] = [new Uint8Array([0x78, 0x01])];

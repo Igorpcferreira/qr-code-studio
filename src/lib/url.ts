@@ -3,7 +3,7 @@
  *
  * Herdada da versão 1.0 e corrigida num ponto que a investigação apontou: quem
  * digitava `loja.exemplo.com.br` recebia erro em vez de ter o esquema
- * completado. Exigir que o usuário escreva `https://` é atrito sem propósito —
+ * completado. Exigir que o usuário escreva `https://` é atrito sem propósito:
  * o produto sabe qual esquema quer.
  */
 

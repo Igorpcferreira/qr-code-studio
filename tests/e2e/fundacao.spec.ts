@@ -33,7 +33,7 @@ test('nenhum elemento tem canto arredondado', async ({ page }) => {
 test('nada sai do navegador', async ({ page, baseURL }) => {
   const externas: string[] = [];
   // Da fixture, nao de page.url(): antes do goto a pagina esta em about:blank,
-  // cuja origem e "null" — e ai toda requisicao pareceria externa.
+  // cuja origem e "null", e ai toda requisicao pareceria externa.
   const origem = new URL(baseURL ?? 'http://localhost:4173').origin;
 
   page.on('request', (req) => {

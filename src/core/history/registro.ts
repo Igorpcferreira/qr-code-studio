@@ -3,7 +3,7 @@ import { DEFINICOES_CONTEUDO } from '@/core/content/tipos';
 import type { EstadoGerador } from '@/state/reducer';
 
 /**
- * Histórico local — a parte pura.
+ * Histórico local: a parte pura.
  *
  * Identidade, rótulo e poda ficam aqui, fora do IndexedDB, porque são as três
  * decisões que podem estar erradas e as três que dá para testar sem navegador.
@@ -30,7 +30,7 @@ export const MAX_REGISTROS = 50;
 /**
  * Identificador do registro.
  *
- * FNV-1a sobre a configuração serializada — o mesmo algoritmo que já gera o
+ * FNV-1a sobre a configuração serializada: o mesmo algoritmo que já gera o
  * identificador da ficha técnica. Duas configurações idênticas colapsam num
  * registro só: sem isso, cada tecla digitada depois de um código pronto viraria
  * uma entrada nova e o histórico afogaria o que interessa.
@@ -58,7 +58,7 @@ const ROTULO_POR_TIPO: Readonly<Record<TipoConteudo, string>> = Object.fromEntri
  * Rótulo da lista.
  *
  * O payload cru serve para URL e texto, mas um vCard começa com
- * `BEGIN:VCARD\r\nVERSION:3.0` e um Pix com `00020126…` — os dois seriam
+ * `BEGIN:VCARD\r\nVERSION:3.0` e um Pix com `00020126…`: os dois seriam
  * ilegíveis na lista. Nesses casos o rótulo vem do campo que o usuário
  * reconhece.
  */
