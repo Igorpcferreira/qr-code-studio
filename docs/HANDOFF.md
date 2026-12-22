@@ -10,17 +10,17 @@
 
 ## 1. Onde estamos
 
-|                             |                                                   |
-| --------------------------- | ------------------------------------------------- |
-| Branch                      | `refactor/fase-1` (publicada em `origin`)         |
-| Tag do estado anterior      | `v1.0.0` → commit `9f06e6b`                       |
-| Último incremento concluído | **13: acabamento das fases 2 e 3**               |
-| Próximo                     | **nada prometido**: ver ROADMAP.md               |
-| `npm run check`             | passando                                          |
-| Testes unitários            | 369 passando                                      |
-| `npm run test:e2e`          | 86 passando (43 cenários × 2 dispositivos)        |
+|                             |                                                    |
+| --------------------------- | -------------------------------------------------- |
+| Branch                      | `refactor/fase-1` (publicada em `origin`)          |
+| Tag do estado anterior      | `v1.0.0` → commit `9f06e6b`                        |
+| Último incremento concluído | **13: acabamento das fases 2 e 3**                 |
+| Próximo                     | **nada prometido**: ver ROADMAP.md                 |
+| `npm run check`             | passando                                           |
+| Testes unitários            | 369 passando                                       |
+| `npm run test:e2e`          | 86 passando (43 cenários × 2 dispositivos)         |
 | Lighthouse                  | 91 a 94 / 100 / 100 / 100 (com compressão: ver §7) |
-| First-load                  | 220 KB gzip                                       |
+| First-load                  | 220 KB gzip                                        |
 
 Deploy previsto na Vercel. Sem domínio próprio ainda: `src/lib/site.ts` resolve a URL a
 partir de `NEXT_PUBLIC_SITE_URL`, depois `VERCEL_PROJECT_PRODUCTION_URL`, depois localhost.

@@ -66,8 +66,8 @@ export default function EstaticoVsDinamico() {
               o destino real.
             </p>
             <p>
-              É isso que permite trocar o destino depois de imprimir: a única vantagem legítima do modelo. E
-              é exatamente isso que permite{' '}
+              É isso que permite trocar o destino depois de imprimir: a única vantagem legítima do modelo. E é
+              exatamente isso que permite{' '}
               <strong className="text-fg">desligar o código quando a assinatura acaba</strong>, ou quando a
               empresa encerra as atividades. O papel continua na parede; o link morre.
             </p>
@@ -93,8 +93,8 @@ export default function EstaticoVsDinamico() {
             </p>
             <p>
               A consequência é que a aplicação é inteiramente client-side: nenhuma rota de API, nenhum banco,
-              nenhuma conta. O que você digita nunca sai do seu navegador: dá para conferir na aba Rede do
-              seu próprio navegador, e há teste automatizado que falha se qualquer requisição escapar.
+              nenhuma conta. O que você digita nunca sai do seu navegador: dá para conferir na aba Rede do seu
+              próprio navegador, e há teste automatizado que falha se qualquer requisição escapar.
             </p>
             <p>
               Custo de operação zero é o que torna &ldquo;de graça&rdquo; sustentável de verdade. Não há plano

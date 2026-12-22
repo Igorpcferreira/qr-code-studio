@@ -72,15 +72,15 @@ calculados a partir da especificação ISO/IEC 18004: nenhum deles decorativo.
 
 ## Números medidos
 
-|                                     |                                                                                       |
-| ----------------------------------- | ------------------------------------------------------------------------------------- |
-| Lighthouse (home)                   | **91 a 94** performance · **100** acessibilidade · **100** boas práticas · **100** SEO  |
-| JavaScript inicial                  | 220 KB com gzip: **zero** bytes de PDF, ZIP ou codificador de PNG                    |
-| Chunk de PDF                        | 532 KB com gzip, baixado só no clique                                                 |
-| SVG de um QR v8, 1.256 módulos      | 69,6 KB → **8,6 KB** com merge de runs, e **1 objeto no Illustrator em vez de 1.256** |
-| Fontes embutidas no PDF             | 441 KB de TTF → **66 KB** depois de instanciar e subsetar                             |
-| Margem de dano por oclusão, nível H | **10%** da área, medida por decodificação: não estimada                              |
-| Testes                              | 369 de unidade e integração + 86 E2E em desktop e mobile                              |
+|                                     |                                                                                        |
+| ----------------------------------- | -------------------------------------------------------------------------------------- |
+| Lighthouse (home)                   | **91 a 94** performance · **100** acessibilidade · **100** boas práticas · **100** SEO |
+| JavaScript inicial                  | 220 KB com gzip: **zero** bytes de PDF, ZIP ou codificador de PNG                      |
+| Chunk de PDF                        | 532 KB com gzip, baixado só no clique                                                  |
+| SVG de um QR v8, 1.256 módulos      | 69,6 KB → **8,6 KB** com merge de runs, e **1 objeto no Illustrator em vez de 1.256**  |
+| Fontes embutidas no PDF             | 441 KB de TTF → **66 KB** depois de instanciar e subsetar                              |
+| Margem de dano por oclusão, nível H | **10%** da área, medida por decodificação: não estimada                                |
+| Testes                              | 369 de unidade e integração + 86 E2E em desktop e mobile                               |
 
 A faixa do Lighthouse é a que cinco execuções seguidas produziram na mesma máquina, contra
 `npm run preview`, que serve o `out/` de produção **com compressão**. Sem compressão o mesmo build
@@ -278,7 +278,7 @@ bits ocupados contra bits disponíveis, com duas guardas em teste.
 | -------------------------------------------- | ----------------------------------------------------------- |
 | [`docs/HANDOFF.md`](docs/HANDOFF.md)         | **Comece aqui.** Estado, decisões, armadilhas e como medir  |
 | [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md) | As camadas, as fronteiras e por que cada uma está onde está |
-| [`docs/PLANO.md`](docs/PLANO.md)             | O plano técnico da refatoração: registro histórico         |
+| [`docs/PLANO.md`](docs/PLANO.md)             | O plano técnico da refatoração: registro histórico          |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md)         | O que faria sentido depois e as dívidas conhecidas          |
 
 ## Tecnologias

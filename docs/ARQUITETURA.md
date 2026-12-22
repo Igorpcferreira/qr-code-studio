@@ -378,5 +378,5 @@ Regras que não dependem de disciplina humana:
 | Selo de permanência literal      | constante única, sem prop de texto no componente, com teste travando o literal                                                                       |
 | Ficha técnica com números reais  | tabela ISO/IEC 18004 com dois testes de guarda                                                                                                       |
 | Patch no formulário errado       | união distribuída sobre `TipoConteudo`: erro de compilação, não de execução                                                                          |
-| Peça de lote igual à da prévia   | o lote chama `derivar`, a mesma função da tela: não existe segunda composição                                                                       |
+| Peça de lote igual à da prévia   | o lote chama `derivar`, a mesma função da tela: não existe segunda composição                                                                        |
 | ZIP reproduzível                 | data de modificação fixa, com teste comparando duas execuções byte a byte                                                                            |

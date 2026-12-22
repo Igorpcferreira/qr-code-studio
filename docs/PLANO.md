@@ -14,15 +14,15 @@
 
 Vindas da Etapa 1 e das suas respostas:
 
-| Decisão          | Escolha                                                                                             | Origem                             |
-| ---------------- | --------------------------------------------------------------------------------------------------- | ---------------------------------- |
-| Framework        | Next.js 16, App Router, `output: 'export'`                                                          | aprovado                           |
-| Fonte no PDF     | Subset da marca, chunk carregado sob demanda                                                        | aprovado                           |
-| Limite de logo   | Teto de 16% de área, só em H, exportação bloqueada se a verificação falhar                          | aprovado                           |
+| Decisão          | Escolha                                                                                               | Origem                             |
+| ---------------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| Framework        | Next.js 16, App Router, `output: 'export'`                                                            | aprovado                           |
+| Fonte no PDF     | Subset da marca, chunk carregado sob demanda                                                          | aprovado                           |
+| Limite de logo   | Teto de 16% de área, só em H, exportação bloqueada se a verificação falhar                            | aprovado                           |
 | Escopo extra     | Molduras 9 a 14 · PDF preto 100% K/spot · Teste de dano simulado · PWA offline + distância de leitura | aprovado                           |
-| Estado           | `useReducer` + Context, sem Zustand                                                                 | argumentado na Etapa 1             |
-| Decodificador    | `jsqr` (56 KB gzip) em Web Worker, não `zxing-wasm` (440 KB gzip)                                   | medido: concordaram em 24/24 casos |
-| Renderização SVG | `<path>` único com runs horizontais                                                                 | medido: 69,7 KB → 8,2 KB           |
+| Estado           | `useReducer` + Context, sem Zustand                                                                   | argumentado na Etapa 1             |
+| Decodificador    | `jsqr` (56 KB gzip) em Web Worker, não `zxing-wasm` (440 KB gzip)                                     | medido: concordaram em 24/24 casos |
+| Renderização SVG | `<path>` único com runs horizontais                                                                   | medido: 69,7 KB → 8,2 KB           |
 
 ---
 
@@ -316,8 +316,8 @@ O `Paint` da `Scene` já carrega CMYK. Com a opção ligada, `renderPdf` usa `cm
 
 Extensão da verificação: sobre o `ImageData` já composto, aplicar degradações crescentes e decodificar a cada passo, reportando **a margem de segurança medida**:
 
-| Eixo              | Faixa         | Saída                        |
-| ----------------- | ------------- | ---------------------------- |
+| Eixo              | Faixa           | Saída                        |
+| ----------------- | --------------- | ---------------------------- |
 | Oclusão aleatória | 0 a 40% da área | "lê com até 22% de dano"     |
 | Ruído gaussiano   | σ 0 a 64        | "tolera impressão granulada" |
 | Borrão box        | raio 0 a 6 px   | "lê fora de foco até raio 4" |
@@ -359,7 +359,7 @@ Cada um termina com diff, `npm run check` verde e **parada para sua validação 
 
 | #     | Entrega                                  | Contém                                                                                                                                                                                                          |
 | ----- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **0** | Fundação                                 | Next 16 + TS strict + Tailwind 4 + tokens, ESLint/Prettier, Vitest, Playwright, `npm run check`, GitHub Actions. Vite e `global.css` removidos. App ainda não funciona: é andaime.                             |
+| **0** | Fundação                                 | Next 16 + TS strict + Tailwind 4 + tokens, ESLint/Prettier, Vitest, Playwright, `npm run check`, GitHub Actions. Vite e `global.css` removidos. App ainda não funciona: é andaime.                              |
 | **1** | `/core/qr` + `/lib`                      | `QrArtifact`, tabela de capacidade + teste das 160 células, contraste, unidades, distância de leitura. **Primeiro ponto em que o risco principal é eliminado.**                                                 |
 | **2** | `/core/scene` + `/core/render` SVG e PNG | Display list, `renderSvg` com path único, `renderCanvas`. Teste de equivalência pixel a pixel.                                                                                                                  |
 | **3** | `/core/verify`                           | Worker, jsQR, ida e volta nos 4 níveis, logo, dano simulado.                                                                                                                                                    |
@@ -373,14 +373,14 @@ Cada um termina com diff, `npm run check` verde e **parada para sua validação 
 
 ## 9. Riscos remanescentes
 
-| Risco                                                                     | Probabilidade                | Mitigação                                                                                                |
-| ------------------------------------------------------------------------- | ---------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `jsqr` sem manutenção                                                     | média                        | versão fixa, interface `Decoder` isolada, suíte própria de ida e volta                                   |
-| Tabela de capacidade em API privada do `qrcode`                           | baixa                        | tabela própria + teste cruzado que quebra no upgrade                                                     |
-| Chunk de PDF pesado (~570 KB gzip)                                        | baixa                        | `import()` no clique, estado de carregamento, não afeta first-load nem Lighthouse                        |
-| Molduras divergirem entre SVG e PDF                                       | **eliminado por construção** | uma `Scene`, três renderers burros                                                                       |
+| Risco                                                                     | Probabilidade                | Mitigação                                                                                                  |
+| ------------------------------------------------------------------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `jsqr` sem manutenção                                                     | média                        | versão fixa, interface `Decoder` isolada, suíte própria de ida e volta                                     |
+| Tabela de capacidade em API privada do `qrcode`                           | baixa                        | tabela própria + teste cruzado que quebra no upgrade                                                       |
+| Chunk de PDF pesado (~570 KB gzip)                                        | baixa                        | `import()` no clique, estado de carregamento, não afeta first-load nem Lighthouse                          |
+| Molduras divergirem entre SVG e PDF                                       | **eliminado por construção** | uma `Scene`, três renderers burros                                                                         |
 | 14 molduras × 4 níveis × 2 (logo) = 112 casos de ida e volta lentos no CI | média                        | matriz reduzida no pré-commit, completa no CI; medi 4 a 28 ms por decodificação, o conjunto fecha em ~10 s |
-| Lighthouse < 95 por causa das fontes                                      | baixa                        | `display: 'swap'`, subset latin, auto-hospedagem, preload só do Display                                  |
+| Lighthouse < 95 por causa das fontes                                      | baixa                        | `display: 'swap'`, subset latin, auto-hospedagem, preload só do Display                                    |
 
 ---
 
